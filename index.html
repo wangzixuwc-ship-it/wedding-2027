@@ -428,15 +428,13 @@
     background: var(--nav-bg);
     border-top: 1px solid var(--hairline);
     border-bottom: 1px solid var(--hairline);
-    padding: 8px 14px;
+    padding: 8px 16px;
     display: flex;
     align-items: center;
-    gap: 8px;
   }
 
   .sticky-tabs {
-    flex: 1;
-    min-width: 0;
+    width: 100%;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 3px;
@@ -447,13 +445,13 @@
   }
 
   .sticky-tab {
-    height: 32px;
-    padding: 0 10px;
+    height: 34px;
+    padding: 0 12px;
     border-radius: 9px;
     border: none;
     background: transparent;
     color: var(--ink-2);
-    font-size: 13.5px;
+    font-size: 14px;
     font-weight: 550;
     font-family: inherit;
     white-space: nowrap;
@@ -473,83 +471,44 @@
     box-shadow: none;
   }
 
-  .sticky-mini-act {
-    height: 38px;
-    padding: 0 11px;
-    border-radius: 11px;
-    border: 1px solid var(--gold-line);
-    background: var(--card);
-    color: var(--gold);
-    font-size: 12px;
-    font-weight: 600;
-    font-family: inherit;
-    white-space: nowrap;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    flex-shrink: 0;
-  }
-
   /* =========================================================================
-   * 正文独立面板容器（仅展示当前选中视图，总高度减半、滑到底毫不费力）
+   * 正文独立面板容器（零冗余装饰眉标、零多余解释小字）
    * ========================================================================= */
   .booklet-body {
-    padding: 18px 16px calc(34px + env(safe-area-inset-bottom, 0px));
+    padding: 18px 16px calc(32px + env(safe-area-inset-bottom, 0px));
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 18px;
   }
 
   .chapter {
     scroll-margin-top: 62px;
     display: none;
     flex-direction: column;
-    gap: 15px;
+    gap: 14px;
   }
 
   .chapter.is-active {
     display: flex;
   }
 
-  .chapter-head {
+  .chapter-head-row {
     display: flex;
-    flex-direction: column;
-    gap: 6px;
-    padding: 0 2px;
-  }
-
-  .chapter-kicker {
-    display: inline-flex;
     align-items: center;
-    gap: 8px;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.18em;
-    color: var(--gold);
-  }
-
-  .chapter-kicker-line {
-    width: 18px;
-    height: 1px;
-    background: var(--gold-line);
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 0 2px;
   }
 
   .chapter-title {
     margin: 0;
     font-family: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
-    font-size: 23px;
+    font-size: 21px;
     font-weight: 600;
     letter-spacing: 0.03em;
     color: var(--ink-1);
     line-height: 1.3;
-  }
-
-  .chapter-desc {
-    margin: 0;
-    font-size: 13px;
-    color: var(--ink-3);
-    line-height: 1.55;
   }
 
   /* =========================================================================
@@ -747,7 +706,7 @@
     gap: 4px;
   }
 
-  /* 6 大亲友分工组单层白卡 */
+  /* 6 大亲友分工组单层白卡：组内统一采用最左侧时间轴串联 + 4 层黄金纵排 */
   .roster-stack {
     display: flex;
     flex-direction: column;
@@ -758,7 +717,7 @@
     background: var(--card);
     border: 1px solid var(--card-border);
     border-radius: 16px;
-    padding: 16px 17px 14px;
+    padding: 15px 16px 14px;
     box-shadow: var(--card-shadow);
     transition: opacity 0.18s ease;
   }
@@ -774,7 +733,7 @@
     gap: 10px;
     padding-bottom: 11px;
     border-bottom: 1px solid var(--hairline);
-    margin-bottom: 4px;
+    margin-bottom: 14px;
   }
 
   .roster-group-hd-l {
@@ -813,79 +772,146 @@
     white-space: nowrap;
   }
 
-  /* 常规分组：每个小岗位独立一行，左淡金岗位名 + 右独立姓名轻胶囊 */
-  .roster-rows {
+  /* 左轴贯通纵排列表（彻底告别左窄右宽折字，严格按：时间+事件 -> 负责人 -> 要做什么事情） */
+  .r-axis-list {
     display: flex;
     flex-direction: column;
   }
 
-  .roster-item-row {
-    padding: 11px 0;
-    border-bottom: 1px solid var(--hairline);
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    transition: opacity 0.16s ease, background-color 0.16s ease;
+  .r-axis-item {
+    position: relative;
+    padding-left: 22px;
+    transition: opacity 0.16s ease;
   }
 
-  .roster-item-row:last-child {
-    border-bottom: none;
-    padding-bottom: 3px;
+  /* 贯穿节点圆心的最左侧垂直时间轴线 */
+  .r-axis-item::before {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 15px;
+    bottom: -7px;
+    width: 1.5px;
+    background: var(--gold-line);
   }
 
-  .roster-item-row.is-dimmed {
+  .r-axis-item:last-child::before {
+    display: none;
+  }
+
+  .r-axis-item.is-dimmed {
     opacity: 0.34;
   }
 
-  .roster-item-row.is-matched {
+  .r-axis-dot {
+    position: absolute;
+    left: 0;
+    top: 5px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--card);
+    border: 2px solid var(--gold);
+    z-index: 2;
+  }
+
+  .r-axis-item.is-lead .r-axis-dot,
+  .r-axis-item.is-matched .r-axis-dot {
+    background: var(--crimson);
+    border-color: var(--crimson);
+    box-shadow: 0 0 0 3px var(--crimson-soft);
+  }
+
+  .r-axis-body {
+    padding-bottom: 14px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--hairline);
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .r-axis-item:last-child .r-axis-body {
+    border-bottom: none;
+    padding-bottom: 2px;
+    margin-bottom: 0;
+  }
+
+  .r-axis-item.is-matched .r-axis-body {
     background: var(--crimson-soft);
-    margin: 0 -10px;
-    padding: 11px 10px;
-    border-radius: 10px;
+    border-radius: 11px;
+    padding: 10px 11px;
+    margin: -4px -8px 12px -4px;
     border-bottom-color: transparent;
   }
 
-  .roster-item-main {
-    display: grid;
-    grid-template-columns: 110px minmax(0, 1fr);
-    align-items: start;
-    gap: 10px;
+  .r-axis-item:last-child.is-matched .r-axis-body {
+    margin-bottom: 0;
   }
 
-  .roster-role-lbl {
-    font-size: 13px;
-    font-weight: 600;
+  /* 第 1 层：左侧时间 + 旁边事件（舒展同排，零孤字折行） */
+  .r-axis-head {
+    display: flex;
+    align-items: baseline;
+    gap: 9px;
+  }
+
+  .r-axis-time {
+    flex-shrink: 0;
+    min-width: 44px;
+    font-size: 13.5px;
+    font-weight: 700;
     color: var(--gold);
-    line-height: 1.55;
-    padding-top: 3px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    line-height: 1.4;
   }
 
-  .roster-role-lbl.is-lead {
+  .r-axis-item.is-lead .r-axis-time,
+  .r-axis-item.is-matched .r-axis-time {
     color: var(--crimson);
   }
 
-  .roster-names-wrap {
+  .r-axis-event {
+    flex: 1;
+    min-width: 0;
+    font-size: 15.5px;
+    font-weight: 650;
+    color: var(--ink-1);
+    line-height: 1.42;
+    word-break: break-word;
+  }
+
+  /* 第 2 层：负责人（独立一行，清晰可点查岗） */
+  .axis-people-row {
     display: flex;
+    align-items: center;
     flex-wrap: wrap;
     gap: 6px;
-    min-width: 0;
+  }
+
+  .axis-people-lbl {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--ink-3);
+    margin-right: 1px;
+    flex-shrink: 0;
   }
 
   .name-chip {
     display: inline-flex;
     align-items: center;
-    min-height: 28px;
-    padding: 2px 10px;
-    border-radius: 8px;
+    min-height: 26px;
+    padding: 2px 9px;
+    border-radius: 7px;
     border: 1px solid var(--hairline);
     background: var(--soft);
     color: var(--ink-1);
-    font-size: 14.5px;
+    font-size: 13.5px;
     font-weight: 550;
     font-family: inherit;
-    line-height: 1.35;
+    line-height: 1.3;
     cursor: pointer;
-    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
   }
 
   .name-chip.is-hit {
@@ -895,75 +921,28 @@
     font-weight: 650;
   }
 
-  .roster-item-note {
-    padding-left: 120px;
-    font-size: 12.5px;
-    color: var(--ink-3);
-    line-height: 1.52;
-  }
-
-  /* 专属 2 列×3 行「六车开车门」高定对称席位轻格 */
-  .door-roster-grid {
-    margin-top: 10px;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 9px;
-  }
-
-  .door-roster-cell {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px;
-    padding: 10px 12px;
-    border-radius: 11px;
-    background: var(--soft);
-    border: 1px solid var(--hairline);
-    cursor: pointer;
-    font-family: inherit;
-    transition: all 0.15s ease;
-  }
-
-  .door-roster-cell.is-dimmed { opacity: 0.34; }
-
-  .door-roster-cell.is-hit {
-    background: var(--crimson);
-    border-color: var(--crimson);
-  }
-
-  .door-roster-car {
-    font-size: 12.5px;
-    font-weight: 600;
-    color: var(--gold);
-    white-space: nowrap;
-  }
-
-  .door-roster-person {
-    font-size: 15.5px;
-    font-weight: 650;
-    color: var(--ink-1);
-    white-space: nowrap;
-  }
-
-  .door-roster-cell.is-hit .door-roster-car,
-  .door-roster-cell.is-hit .door-roster-person {
-    color: #FFFFFF;
+  /* 第 3 层：具体要做什么事情 */
+  .r-axis-task {
+    font-size: 13.5px;
+    color: var(--ink-2);
+    line-height: 1.58;
+    word-break: break-word;
   }
 
   /* =========================================================================
-   * 第三幕：极简清爽「婚礼正日时间轴」（05:00 至 18:00 谢支宴）
+   * 视图二：最左侧贯通「婚礼正日时间轴」（时间+事件 -> 负责人 -> 具体事项）
    * ========================================================================= */
   .day-weather-pill {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    align-self: flex-start;
-    padding: 5px 12px;
+    gap: 6px;
+    padding: 4px 10px;
     border-radius: 999px;
     background: var(--card);
     border: 1px solid var(--card-border);
-    font-size: 12px;
+    font-size: 11.5px;
     color: var(--ink-2);
+    white-space: nowrap;
   }
 
   .day-weather-dot {
@@ -974,112 +953,176 @@
     flex-shrink: 0;
   }
 
+  .tl-filter-banner {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 13px;
+    border-radius: 12px;
+    background: var(--crimson-soft);
+    border: 1px solid var(--crimson-line);
+    font-size: 13px;
+    color: var(--ink-1);
+  }
+
+  .tl-filter-banner.is-show {
+    display: flex;
+  }
+
+  .tl-filter-banner strong {
+    color: var(--crimson);
+  }
+
+  /* 最左侧从 05:00 一气呵成直串至 18:00 的竖向时间轴 */
   .tl-stack {
     display: flex;
     flex-direction: column;
-    gap: 14px;
   }
 
-  .tl-card {
+  .vtl-node {
+    position: relative;
+    padding-left: 22px;
+    padding-bottom: 14px;
     scroll-margin-top: 62px;
-    background: var(--card);
-    border: 1px solid var(--card-border);
-    border-radius: 16px;
-    padding: 18px 18px 19px;
-    box-shadow: var(--card-shadow);
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    transition: opacity 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    transition: opacity 0.18s ease;
   }
 
-  .tl-card.is-ausp {
-    border-color: var(--crimson-line);
+  .vtl-node:last-child {
+    padding-bottom: 0;
   }
 
-  .tl-card.is-dimmed {
+  .vtl-node::before {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 24px;
+    bottom: -18px;
+    width: 1.5px;
+    background: var(--gold-line);
+  }
+
+  .vtl-node:last-child::before {
+    display: none;
+  }
+
+  .vtl-node.is-dimmed {
     opacity: 0.36;
   }
 
-  .tl-card.is-hit {
-    border-color: var(--crimson);
-    box-shadow: 0 6px 24px rgba(166, 56, 46, 0.10);
+  .vtl-dot {
+    position: absolute;
+    left: 0;
+    top: 19px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--card);
+    border: 2px solid var(--gold);
+    z-index: 2;
   }
 
-  .tl-eyebrow {
+  .vtl-node.is-ausp .vtl-dot,
+  .vtl-node.is-hit .vtl-dot {
+    background: var(--crimson);
+    border-color: var(--crimson);
+    box-shadow: 0 0 0 3px var(--crimson-soft);
+  }
+
+  .tl-card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 15px;
+    padding: 15px 15px 16px;
+    box-shadow: var(--card-shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .vtl-node.is-ausp .tl-card {
+    border-color: var(--crimson-line);
+  }
+
+  .vtl-node.is-hit .tl-card {
+    border-color: var(--crimson);
+    box-shadow: 0 6px 22px rgba(166, 56, 46, 0.10);
+  }
+
+  /* 第 1 层：左侧时间 + 旁边事件（清晰舒展零折字） */
+  .tl-head-row {
     display: flex;
     align-items: baseline;
-    justify-content: space-between;
     gap: 10px;
-    flex-wrap: wrap;
-  }
-
-  .tl-clock-wrap {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
   }
 
   .tl-clock {
-    font-size: 21px;
+    flex-shrink: 0;
+    font-size: 16.5px;
     font-weight: 700;
-    line-height: 1;
-    letter-spacing: -0.02em;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
     font-variant-numeric: tabular-nums;
     color: var(--crimson);
+    white-space: nowrap;
   }
 
-  .tl-ausp-tag {
-    display: inline-flex;
-    align-items: center;
-    height: 20px;
-    padding: 0 8px;
-    border-radius: 999px;
-    border: 1px solid var(--crimson-line);
-    color: var(--crimson);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-  }
-
-  .tl-loc {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    font-size: 12.5px;
-    color: var(--ink-3);
-    line-height: 1.4;
-  }
-
-  .tl-loc svg,
-  .tl-loc-sub svg {
-    flex-shrink: 0;
-    opacity: 0.72;
-  }
-
-  .tl-loc-sub {
-    margin-top: -6px;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    font-size: 12.5px;
-    color: var(--ink-3);
-    line-height: 1.45;
+  .tl-title-wrap {
+    flex: 1;
+    min-width: 0;
   }
 
   .tl-title {
     margin: 0;
-    font-size: 17.5px;
+    font-size: 16px;
     font-weight: 650;
     line-height: 1.42;
     color: var(--ink-1);
     word-break: break-word;
   }
 
+  .tl-ausp-tag {
+    display: inline-flex;
+    align-items: center;
+    height: 18px;
+    padding: 0 6px;
+    margin-left: 6px;
+    vertical-align: 1px;
+    border-radius: 999px;
+    border: 1px solid var(--crimson-line);
+    background: var(--crimson-soft);
+    color: var(--crimson);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  /* 第 2 层：负责人（独立清爽一行，点姓名可高亮） */
+  .tl-people-box {
+    padding-top: 8px;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .tl-loc-sub {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    color: var(--ink-3);
+    line-height: 1.4;
+  }
+
+  .tl-loc-sub svg {
+    flex-shrink: 0;
+    opacity: 0.72;
+  }
+
+  /* 第 3 层：具体要做什么事情 */
   .tl-blocks {
     display: flex;
     flex-direction: column;
-    gap: 11px;
+    gap: 10px;
   }
 
   .tl-steps {
@@ -1088,18 +1131,17 @@
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 9px;
+    gap: 8px;
   }
 
   .tl-step {
     display: flex;
     align-items: flex-start;
-    gap: 10px;
-    font-size: 15.5px;
-    line-height: 1.66;
+    gap: 9px;
+    font-size: 14.5px;
+    line-height: 1.62;
     color: var(--ink-2);
     border-radius: 8px;
-    transition: background-color 0.16s ease;
   }
 
   .tl-step.is-line-hit {
@@ -1304,67 +1346,22 @@
   }
 
   /* =========================================================================
-   * 底部致谢与极克制「复制发群通知」
+   * 底部极简雅致致谢落款（零发群、零手动刷新冗余按钮）
    * ========================================================================= */
   .booklet-footer {
-    margin-top: 4px;
-    padding: 22px 18px 20px;
-    border-radius: 16px;
-    background: var(--card);
-    border: 1px solid var(--card-border);
+    margin-top: 6px;
+    padding: 18px 16px 8px;
+    border-top: 1px solid var(--hairline);
     text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
   }
 
   .footer-blessing {
     margin: 0;
     font-family: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
-    font-size: 15px;
-    color: var(--ink-1);
-    letter-spacing: 0.04em;
-    line-height: 1.6;
-  }
-
-  .footer-acts {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-
-  .footer-btn {
-    height: 36px;
-    padding: 0 16px;
-    border-radius: 999px;
-    font-size: 13px;
-    font-weight: 600;
-    font-family: inherit;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .footer-btn.is-primary {
-    border: 1px solid var(--btn-dark-bg);
-    background: var(--btn-dark-bg);
-    color: var(--btn-dark-ink);
-  }
-
-  .footer-btn.is-light {
-    border: 1px solid var(--card-border);
-    background: var(--soft);
-    color: var(--ink-2);
-  }
-
-  .footer-sync {
-    font-size: 11.5px;
+    font-size: 14px;
     color: var(--ink-3);
-    letter-spacing: 0.03em;
+    letter-spacing: 0.06em;
+    line-height: 1.6;
   }
 
   /* 灯箱与轻提示（纯高不透明幕布，零高斯模糊） */
@@ -1454,9 +1451,6 @@
       </div>
       <div class="hero-tools">
         <button type="button" class="ghost-circle-btn" id="themeBtn" aria-label="切换浅色深色模式" onclick="window.__wbk.toggleTheme()"></button>
-        <button type="button" class="ghost-circle-btn" id="topRefreshBtn" aria-label="刷新最新名单与流程" onclick="window.__wbk.refresh()">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
-        </button>
       </div>
     </header>
 
@@ -1486,25 +1480,19 @@
     </div>
   </section>
 
-  <!-- 纯色吸顶双视图独立切换条（点击切换面板，零滚动监听、零高斯模糊卡顿） -->
+  <!-- 纯色吸顶双视图对称切换栏（干净铺满，零发群冗余按钮） -->
   <nav class="sticky-bar" id="stickyBar" aria-label="手册视图切换">
     <div class="sticky-tabs" role="tablist">
       <button type="button" role="tab" aria-selected="true" class="sticky-tab active" id="tabRoster" data-act="switch-tab" data-tab="roster">亲友分工</button>
       <button type="button" role="tab" aria-selected="false" class="sticky-tab" id="tabTimeline" data-act="switch-tab" data-tab="timeline">正日时间轴</button>
     </div>
-    <button type="button" class="sticky-mini-act" data-act="copy-notice">
-      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-      <span>发群</span>
-    </button>
   </nav>
 
   <main class="booklet-body">
-    <!-- 视图一：全体亲友角色与执事分工（点名查岗 + 一键直达时间轴时刻） -->
+    <!-- 视图一：全体亲友角色与执事分工（最左侧时间轴纵排，零多余零碎小字） -->
     <section class="chapter is-active" id="secRoster" role="tabpanel" aria-label="全体亲友角色与执事总名单">
-      <div class="chapter-head">
-        <div class="chapter-kicker"><span>01</span><span class="chapter-kicker-line"></span><span>ROSTER</span></div>
+      <div class="chapter-head-row">
         <h2 class="chapter-title">全体亲友角色与执事分工</h2>
-        <p class="chapter-desc">点任意姓名或输入名字，3 秒看清自己全部岗位与正日对应时刻。</p>
       </div>
 
       <div class="finder-wrap">
@@ -1519,36 +1507,23 @@
       <div class="roster-stack" id="rosterStack"></div>
     </section>
 
-    <!-- 视图二：极简清爽婚礼正日时间轴 -->
+    <!-- 视图二：最左侧贯通婚礼正日时间轴（时间+事件 -> 负责人 -> 具体事项） -->
     <section class="chapter" id="secTimeline" role="tabpanel" aria-label="婚礼正日时间轴">
-      <div class="chapter-head">
-        <div class="chapter-kicker"><span>02</span><span class="chapter-kicker-line"></span><span>TIMELINE</span></div>
+      <div class="chapter-head-row">
         <h2 class="chapter-title">婚礼正日时间轴</h2>
-        <p class="chapter-desc">2027年1月2日 周六 · 05:00 至 18:00 谢支宴全流程</p>
+        <div class="day-weather-pill">
+          <span class="day-weather-dot" aria-hidden="true"></span>
+          <span id="dayWeatherTxt">晴 -8℃ 至 0℃ · 重度防寒</span>
+        </div>
       </div>
 
-      <div class="day-weather-pill">
-        <span class="day-weather-dot" aria-hidden="true"></span>
-        <span id="dayWeatherTxt">晴 -8℃ 至 0℃ · 重度防寒</span>
-      </div>
-
+      <div class="tl-filter-banner" id="tlFilterBanner"></div>
       <div class="tl-stack" id="timelineStack"></div>
     </section>
 
-    <!-- 底部致谢与复制发群通知 -->
+    <!-- 极简雅致致谢落款 -->
     <footer class="booklet-footer">
       <p class="footer-blessing">良辰佳日，感念各位长辈与亲友一路操劳相助</p>
-      <div class="footer-acts">
-        <button type="button" class="footer-btn is-primary" data-act="copy-notice">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-          <span>复制发群通知</span>
-        </button>
-        <button type="button" class="footer-btn is-light" id="refreshBtn" onclick="window.__wbk.refresh()">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
-          <span>刷新最新</span>
-        </button>
-      </div>
-      <div class="footer-sync" id="syncTimeTxt">实时同步 · 2026-12-30 10:57</div>
     </footer>
   </main>
 </div>
@@ -1564,15 +1539,14 @@
 <script>
 (function () {
   var DATA_URL = "";
-  var SHARE_URL = "https://wangzixuwc-ship-it.github.io/wedding-2027/";
   var CN_NUMS = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
 
   var state = {
-    data: {"ok":true,"mode":"guest_booklet","syncedAt":"2026-12-30 12:00","updatedAt":"2026-12-30 10:57","groomName":"王紫旭","brideName":"叶彤","coupleNames":"王紫旭 \u0026 叶彤","weddingTitle":"王紫旭 · 叶彤 新婚庆典","kickerText":"新婚庆典 · 亲友流程与分工手册","weddingDateText":"2027年1月2日 · 农历十一月廿五 · 上午 10:58 典礼","venueFull":"四季晟景婚礼艺术中心密云店 · 丛林山也厅","dayWeather":"晴 -8℃ 至 0℃ · 重度防寒","daySummary":"1月2日 周六 · 婚礼正日（06:00 接亲 · 09:58 抵店 · 10:58 典礼 · 18:00 谢支宴）","coverImage":"./assets/wedding-cover.jpg","coverUrl":"./assets/wedding-cover.jpg","hasCustomCover":true,"fallbackArtLight":"./assets/wedding-header-light.webp","fallbackArtDark":"./assets/wedding-header-dark.webp","shareThumbPath":"./assets/wedding-cover.jpg","rosterGroups":[{"key":"leadership","title":"总控与典礼主礼","items":[{"role":"总经理（总控）","names":["李海明"],"note":""},{"role":"婚庆司仪","names":["李超旭"],"note":""},{"role":"主婚人","names":["王庆新"],"note":""},{"role":"证婚人","names":["陈玉"],"note":""},{"role":"女方父母代表讲话","names":["叶寿清（岳父）"],"note":""},{"role":"伴郎","names":["胡志超"],"note":""},{"role":"伴娘","names":["张泓钰"],"note":""},{"role":"花童","names":["何烁炜","王彧萱"],"note":""}]},{"key":"fleet","title":"迎亲婚车车队（一车一行）","items":[{"role":"0号摄像车","names":["王智"],"note":"05:00 去四季晟景接婚车队，05:30 前到家门口布置婚车"},{"role":"1号主婚车","names":["王紫旭","叶彤"],"note":""},{"role":"2号婚车","names":["胡志超","张泓钰"],"note":""},{"role":"3号婚车","names":["嫂子","郭丽丽"],"note":""},{"role":"4号婚车","names":["两个孩子（夏明辉、月月）"],"note":""},{"role":"5号婚车","names":["马玉凤","郭春燕"],"note":""},{"role":"6号婚车","names":["刘汉军","王申龙"],"note":""}]},{"key":"door_openers","title":"新娘下车开车门（一车一人）","items":[{"role":"1号车开车门","names":["郭春荣"],"note":""},{"role":"2号车开车门","names":["郭春兰"],"note":""},{"role":"3号车开车门","names":["王磊"],"note":""},{"role":"4号车开车门","names":["刘海英"],"note":""},{"role":"5号车开车门","names":["郭明金"],"note":""},{"role":"6号车开车门","names":["姜秀合"],"note":""}]},{"key":"fireworks","title":"礼花与清晨早餐接送","items":[{"role":"清晨送热早餐","names":["郭云龙"],"note":"接人前送提前备好的包子、烧饼、豆浆"},{"role":"05:00 接送伴娘伴郎","names":["郭春华"],"note":"送张泓钰 05:00 到金地来，并把伴郎胡志超接回家"},{"role":"05:00 酒店陪同伴娘","names":["郭丽丽"],"note":"05:00 到金地来陪同张泓钰"},{"role":"金地来花炮手（4颗）","names":["郭云龙","彭伟阳","姜斌","王申龙"],"note":"07:30 到金地来；上车放 4 颗，婚车走后接上两位化妆师速回家"},{"role":"新郎家花炮手（16支）","names":["彭伟阳","姜斌","郭云龙","郭明金","姜秀合","王庆新","王来兴","吴进国"],"note":"07:40 左右到位，新娘下车放 16 支（酒店下车 8 支、入场 6 支）"}]},{"key":"hotel_service","title":"酒店迎宾、支桌、抄单与后勤","items":[{"role":"酒店门口迎宾","names":["王庆新","王来兴","马鹏飞","郭明金","姜秀合","彭伟阳","王长青"],"note":""},{"role":"屋内支桌（引导嘉宾入席）","names":["王庆兰","郭春华","王磊","姜斌"],"note":""},{"role":"礼台抄单","names":["王来兴","王庆兰","彭伟阳","郭明金","姜斌"],"note":""},{"role":"礼台收银","names":["齐大志","刘海英"],"note":""},{"role":"库房管理","names":["郭春兰"],"note":""},{"role":"接人送人待命","names":["郭明金","张志国","王来兴","王智","郭云龙"],"note":""}]},{"key":"banquet_toast","title":"新亲陪桌与两波满酒","items":[{"role":"新亲桌陪同用餐","names":["马玉凤","刘汉军"],"note":""},{"role":"第一波（新人满酒）","names":["李海明（引导）","张泓钰（配合）","胡志超（配合）"],"note":""},{"role":"第二波（父母满酒）","names":["王庆新（引导）","张志国（配合）","郭春华（配合）"],"note":""}]}],"events":[{"id":"fl_0102_01","time":"05:00","title":"伴娘伴郎接送、酒店早妆与王智领婚车队","location":"新郎家 · 金地来大酒店 · 四季晟景","steps":["郭春华送伴娘张泓钰 05:00 到金地来大酒店，并顺路从金地来把伴郎胡志超接回新郎家","郭丽丽 05:00 到金地来大酒店陪同伴娘张泓钰","去接人前，由郭云龙把提前备好的热早餐（包子、烧饼、豆浆）送到位","王智 05:00 去四季晟景接 6 辆婚车队，05:30 前必须带到新郎家门口布置婚车","主化妆师在酒店为新娘化早妆；副化妆师先画岳母，再随专车回新郎家先画新郎王紫旭、后画男方妈妈","伴郎胡志超带上互动红包随身保管"],"routeSummary":"","routeMapImg":"","routeMapCaption":""},{"id":"fl_0102_07","time":"06:00","title":"【铁定吉时】婚车准时从新郎家发车出发接亲","location":"新郎家（双井村） → 金地来大酒店","steps":["06:00 整从新郎家准时发车出发，走外环、兴盛南路、101 国道、新中街赴金地来大酒店（7.9 公里，编队约 20 至 25 分钟）","出发前清点：戒指盒、手捧花、暖宝宝、长羽绒服，伴郎带上互动红包","0号摄像车：王智领队","1号主婚车：王紫旭","2号婚车：胡志超","3号婚车：去程空车（留接嫂子、郭丽丽）","4号婚车：去程空车（留接两个孩子）","5号婚车：马玉凤、郭春燕","6号婚车：刘汉军、王申龙"],"routeSummary":"新郎家（双井村） → 外环/兴盛南路 → 101国道 → 新南路/新中街 → 金地来大酒店｜高德 7.9 公里 · 编队约 20 至 25 分钟","routeMapImg":"./assets/route-01-go.png","routeMapCaption":"去程接亲实景路线（红线：新郎家 → 外环/兴盛南路 → 101国道 → 金地来大酒店 · 7.9 公里）","routeMapAfterStepIndex":0},{"id":"fl_0102_08","time":"06:25","title":"抵金地来酒店吃早餐迎亲，07:30 花炮手到位","location":"金地来大酒店","steps":["早到酒店则在沙发享用提前备好的热早餐（包子、烧饼、豆浆）从容等候新娘完妆","新娘完妆后上楼堵门抢亲，伴郎发互动红包","找婚鞋，新郎替新娘穿鞋","新人互戴胸花，新郎给岳父、岳母佩戴胸花","向岳父、岳母敬茶并拍女方全家福（正式改口环节安排在典礼舞台上进行）","07:30 左右金地来花炮手（郭云龙、彭伟阳、姜斌、王申龙）到位准备","注：按女方习俗长辈不送亲，岳父、岳母与小姨不坐婚车去新郎家，留在酒店休整后自驾直赴四季晟景酒店"],"routeSummary":"","routeMapImg":"","routeMapCaption":""},{"id":"fl_0102_09","time":"07:58","title":"新娘下楼上车放 4 颗礼花，婚车发车出发回新郎家","location":"金地来大酒店 → 新郎家（双井村）","steps":["07:58 新郎接新娘下楼上车，金地来花炮手（郭云龙、彭伟阳、姜斌、王申龙）燃放 4 颗礼花弹","婚车队准时发车出发回新郎家；婚车走后，花炮车接上两位化妆师速回新郎家准备再放礼花","0号摄像车：王智","1号主婚车：王紫旭、叶彤","2号婚车：胡志超、张泓钰","3号婚车：嫂子、郭丽丽","4号婚车：两个孩子（夏明辉、月月）","5号婚车：马玉凤、郭春燕","6号婚车：刘汉军、王申龙"],"routeSummary":"金地来大酒店 → 绕长城环岛 → 果园西路（啤酒厂/老五中路口） → 101国道 → 新郎家｜高德 10.6 公里","routeMapImg":"./assets/route-02-back.png","routeMapCaption":"回程迎亲路线示意图（蓝线：金地来 → 长城环岛 → 城北啤酒厂/老五中 → 新郎家）","routeMapAfterStepIndex":1},{"id":"fl_0102_10","time":"08:08","title":"抵新郎家：放 16 支礼花、6 车开车门、挂门帘与祭拜长辈","location":"新郎家（密云双井村 · 停留休整至 09:38）","steps":["07:40 左右新郎家 8 位花炮手到位：彭伟阳、姜斌、郭云龙、郭明金、姜秀合、王庆新、王来兴、吴进国","新娘下车时同步燃放 16 支礼花弹与电子鞭炮","1号车开车门：郭春荣","2号车开车门：郭春兰","3号车开车门：王磊","4号车开车门：刘海英","5号车开车门：郭明金","6号车开车门：姜秀合","新人进门洗手仪式","伴郎胡志超在新郎家门口挂门帘","由男方爸爸、妈妈带新人进屋向爷爷奶奶相片与观音鞠三个躬（外人不参与）","新娘给男方爸爸、妈妈佩戴胸花，向男方父母敬茶并拍全家福（正式改口在典礼上进行）","喝热水暖身从容休整，准备出发赴酒店"],"routeSummary":"","routeMapImg":"","routeMapCaption":""},{"id":"fl_0102_11","time":"09:38","title":"从新郎家准时发车出发赴四季晟景，卡准 09:58 抵店","location":"新郎家（双井村） → 四季晟景密云店","steps":["09:38 从新郎家准时发车出发，经双井路、新南路、果园西路、西门外大街赴四季晟景密云店（3.1 公里，约 15 至 20 分钟）","同步通知酒店门口迎宾组就位；岳父、岳母与小姨从金地来酒店直接开车赴四季晟景汇合"],"routeSummary":"新郎家（双井村） → 双井路 → 新南路 → 果园西路 → 西门外大街 → 四季晟景密云店｜高德 3.1 公里 · 编队约 15 至 20 分钟","routeMapImg":"./assets/route-03-hotel.png","routeMapCaption":"赴典礼酒店实景路线（金线：新郎家 → 新南路/果园西路 → 四季晟景密云店 · 3.1 公里）","routeMapAfterStepIndex":0},{"id":"fl_0102_12","time":"09:58","title":"抵四季晟景丛林山也厅：放 8 支礼花、新娘换主纱与全员迎宾","location":"四季晟景婚礼艺术中心密云店 · 丛林山也厅（距典礼 60 分钟）","steps":["09:58 车队抵店，新娘下车时燃放 8 支礼花","新娘立刻进化妆间换主纱补妆（距 10:58 典礼刚好 60 分钟，抓紧节奏）","酒店门口迎宾（7人）：王庆新、王来兴、马鹏飞、郭明金、姜秀合、彭伟阳、王长青","屋内支桌（4人）：王庆兰、郭春华、王磊、姜斌（负责引导嘉宾入席）","礼台抄单（5人）：王来兴、王庆兰、彭伟阳、郭明金、姜斌","礼台收银（2人）：齐大志、刘海英","库房管理（1人）：郭春兰","把戒指盒交接给花童（何烁炜、王彧萱）家长保管","与司仪李超旭、主婚人王庆新、证婚人陈玉及上台讲话的岳父叶寿清最后核对流程","引女方亲友入座第一主桌，新亲桌由马玉凤、刘汉军陪同用餐（先上热茶温水，张泓钰在妈妈桌留座）"],"routeSummary":"","routeMapImg":"","routeMapCaption":""},{"id":"fl_0102_13","time":"10:58","title":"【铁定吉时】正式婚礼典礼开始（向舞台走放 6 支礼花）","location":"四季晟景丛林山也厅主舞台","steps":["10:58 准时开场，新人向舞台行进时燃放 6 支礼花","新人宣誓，花童（何烁炜、王彧萱）上台送戒指，交换戒指","主婚人王庆新致辞","证婚人陈玉致辞","岳父（叶寿清）代表女方父母上台讲话","感恩双方父母与正式改口环节（司仪现场引导完成）","手捧花定向送给郭丽丽","11:40 前圆满礼成，新人退场换敬酒服"],"routeSummary":"","routeMapImg":"","routeMapCaption":""},{"id":"fl_0102_14","time":"11:45","title":"第一波满酒：李海明引导，张泓钰、胡志超配合新人敬酒","location":"丛林山也厅 17 备 2 桌全场","steps":["首桌先敬女方所在第一主桌给足牌面","总经理李海明引导新人逐桌满酒，张泓钰、胡志超随行配合（新郎白酒抿口、新娘用桑葚汁微兑少许红酒）","敬完后新人回桌踏实吃两口并照应女方家人"],"routeSummary":"","routeMapImg":"","routeMapCaption":""},{"id":"fl_0102_15","time":"11:55","title":"第二波满酒：王庆新引导，张志国、郭春华配合父母紧跟敬酒","location":"丛林山也厅全场","steps":["第一波新人开始敬酒约 10 分钟后即紧跟着启动（不含总经理李海明）","由王庆新引导男方父母紧随其后逐桌答谢亲友","张志国、郭春华随行配合替父母满酒"],"routeSummary":"","routeMapImg":"","routeMapCaption":""},{"id":"fl_0102_16","time":"13:15","title":"礼毕送客、清点账本烟酒与专车送亲友回酒店（用不了 14:00 结束）","location":"四季晟景密云店 → 金地来大酒店","steps":["两波敬酒紧跟节奏加快，预计 13:15 至 13:30 左右即可圆满礼毕欢送来宾（用不了两点）","收银（齐大志、刘海英）与库房（郭春兰）当场清点收拢礼金账本、余烟余酒与礼服","接人送人待命组（郭明金、张志国、王来兴、王智、郭云龙）按需送女方亲友及长辈回酒店休息"],"routeSummary":"","routeMapImg":"","routeMapCaption":""},{"id":"fl_0102_17","time":"18:00","title":"男方家举办「谢支宴」，答谢全员执事与帮忙亲友","location":"新郎家 / 密云饭店（谢支宴）","steps":["正日当晚 18:00 举办「谢支宴」，郑重答谢总经理李海明及全体迎宾、支桌、抄单、收银、库房、花炮、车队与开车门亲友","新人与男方父母逐一敬茶致谢，核对礼账收尾与答谢收尾事宜"],"routeSummary":"","routeMapImg":"","routeMapCaption":""}]},
+    data: {"ok":true,"mode":"guest_booklet","syncedAt":"2026-12-30 13:51","updatedAt":"2026-12-30 10:57","groomName":"王紫旭","brideName":"叶彤","coupleNames":"王紫旭 \u0026 叶彤","weddingTitle":"王紫旭 · 叶彤 新婚庆典","kickerText":"新婚庆典 · 亲友流程与分工手册","weddingDateText":"2027年1月2日 · 农历十一月廿五 · 上午 10:58 典礼","venueFull":"四季晟景婚礼艺术中心密云店 · 丛林山也厅","dayWeather":"晴 -8℃ 至 0℃ · 重度防寒","daySummary":"1月2日 周六 · 婚礼正日（06:00 接亲 · 09:58 抵店 · 10:58 典礼 · 18:00 谢支宴）","coverImage":"./assets/wedding-cover.jpg","coverUrl":"./assets/wedding-cover.jpg","hasCustomCover":true,"fallbackArtLight":"./assets/wedding-header-light.webp","fallbackArtDark":"./assets/wedding-header-dark.webp","shareThumbPath":"./assets/wedding-cover.jpg","rosterGroups":[{"key":"leadership","title":"总控与典礼主礼","items":[{"role":"总经理（总控）","names":["李海明"],"note":""},{"role":"婚庆司仪","names":["李超旭"],"note":""},{"role":"主婚人","names":["王庆新"],"note":""},{"role":"证婚人","names":["陈玉"],"note":""},{"role":"女方父母代表讲话","names":["叶寿清（岳父）"],"note":""},{"role":"伴郎","names":["胡志超"],"note":""},{"role":"伴娘","names":["张泓钰"],"note":""},{"role":"花童","names":["何烁炜","王彧萱"],"note":""}]},{"key":"fleet","title":"迎亲婚车车队（一车一行）","items":[{"role":"0号摄像车","names":["王智"],"note":"05:00 去四季晟景接婚车队，05:30 前到家门口布置婚车"},{"role":"1号主婚车","names":["王紫旭","叶彤"],"note":""},{"role":"2号婚车","names":["胡志超","张泓钰"],"note":""},{"role":"3号婚车","names":["嫂子","郭丽丽"],"note":""},{"role":"4号婚车","names":["两个孩子（夏明辉、月月）"],"note":""},{"role":"5号婚车","names":["马玉凤","郭春燕"],"note":""},{"role":"6号婚车","names":["刘汉军","王申龙"],"note":""}]},{"key":"door_openers","title":"新娘下车开车门（一车一人）","items":[{"role":"1号车开车门","names":["郭春荣"],"note":""},{"role":"2号车开车门","names":["郭春兰"],"note":""},{"role":"3号车开车门","names":["王磊"],"note":""},{"role":"4号车开车门","names":["刘海英"],"note":""},{"role":"5号车开车门","names":["郭明金"],"note":""},{"role":"6号车开车门","names":["姜秀合"],"note":""}]},{"key":"fireworks","title":"礼花与清晨早餐接送","items":[{"role":"清晨送热早餐","names":["郭云龙"],"note":"接人前送提前备好的包子、烧饼、豆浆"},{"role":"05:00 接送伴娘伴郎","names":["郭春华"],"note":"送张泓钰 05:00 到金地来，并把伴郎胡志超接回家"},{"role":"05:00 酒店陪同伴娘","names":["郭丽丽"],"note":"05:00 到金地来陪同张泓钰"},{"role":"金地来花炮手（4颗）","names":["郭云龙","彭伟阳","姜斌","王申龙"],"note":"07:30 到金地来；上车放 4 颗，婚车走后接上两位化妆师速回家"},{"role":"新郎家花炮手（16支）","names":["彭伟阳","姜斌","郭云龙","郭明金","姜秀合","王庆新","王来兴","吴进国"],"note":"07:40 左右到位，新娘下车放 16 支（酒店下车 8 支、入场 6 支）"}]},{"key":"hotel_service","title":"酒店迎宾、支桌、抄单与后勤","items":[{"role":"酒店门口迎宾","names":["王庆新","王来兴","马鹏飞","郭明金","姜秀合","彭伟阳","王长青"],"note":""},{"role":"屋内支桌（引导嘉宾入席）","names":["王庆兰","郭春华","王磊","姜斌"],"note":""},{"role":"礼台抄单","names":["王来兴","王庆兰","彭伟阳","郭明金","姜斌"],"note":""},{"role":"礼台收银","names":["齐大志","刘海英"],"note":""},{"role":"库房管理","names":["郭春兰"],"note":""},{"role":"接人送人待命","names":["郭明金","张志国","王来兴","王智","郭云龙"],"note":""}]},{"key":"banquet_toast","title":"新亲陪桌与两波满酒","items":[{"role":"新亲桌陪同用餐","names":["马玉凤","刘汉军"],"note":""},{"role":"第一波（新人满酒）","names":["李海明（引导）","张泓钰（配合）","胡志超（配合）"],"note":""},{"role":"第二波（父母满酒）","names":["王庆新（引导）","张志国（配合）","郭春华（配合）"],"note":""}]}],"events":[{"id":"fl_0102_01","time":"05:00","title":"伴娘伴郎接送、酒店早妆与王智领婚车队","location":"新郎家 · 金地来大酒店 · 四季晟景","steps":["郭春华送伴娘张泓钰 05:00 到金地来大酒店，并顺路从金地来把伴郎胡志超接回新郎家","郭丽丽 05:00 到金地来大酒店陪同伴娘张泓钰","去接人前，由郭云龙把提前备好的热早餐（包子、烧饼、豆浆）送到位","王智 05:00 去四季晟景接 6 辆婚车队，05:30 前必须带到新郎家门口布置婚车","主化妆师在酒店为新娘化早妆；副化妆师先画岳母，再随专车回新郎家先画新郎王紫旭、后画男方妈妈","伴郎胡志超带上互动红包随身保管"],"routeSummary":"","routeMapImg":"","routeMapCaption":""},{"id":"fl_0102_07","time":"06:00","title":"【铁定吉时】婚车准时从新郎家发车出发接亲","location":"新郎家（双井村） → 金地来大酒店","steps":["06:00 整从新郎家准时发车出发，走外环、兴盛南路、101 国道、新中街赴金地来大酒店（7.9 公里，编队约 20 至 25 分钟）","出发前清点：戒指盒、手捧花、暖宝宝、长羽绒服，伴郎带上互动红包","0号摄像车：王智领队","1号主婚车：王紫旭","2号婚车：胡志超","3号婚车：去程空车（留接嫂子、郭丽丽）","4号婚车：去程空车（留接两个孩子）","5号婚车：马玉凤、郭春燕","6号婚车：刘汉军、王申龙"],"routeSummary":"新郎家（双井村） → 外环/兴盛南路 → 101国道 → 新南路/新中街 → 金地来大酒店｜高德 7.9 公里 · 编队约 20 至 25 分钟","routeMapImg":"./assets/route-01-go.png","routeMapCaption":"去程接亲实景路线（红线：新郎家 → 外环/兴盛南路 → 101国道 → 金地来大酒店 · 7.9 公里）","routeMapAfterStepIndex":0},{"id":"fl_0102_08","time":"06:25","title":"抵金地来酒店吃早餐迎亲，07:30 花炮手到位","location":"金地来大酒店","steps":["早到酒店则在沙发享用提前备好的热早餐（包子、烧饼、豆浆）从容等候新娘完妆","新娘完妆后上楼堵门抢亲，伴郎发互动红包","找婚鞋，新郎替新娘穿鞋","新人互戴胸花，新郎给岳父、岳母佩戴胸花","向岳父、岳母敬茶并拍女方全家福（正式改口环节安排在典礼舞台上进行）","07:30 左右金地来花炮手（郭云龙、彭伟阳、姜斌、王申龙）到位准备","注：按女方习俗长辈不送亲，岳父、岳母与小姨不坐婚车去新郎家，留在酒店休整后自驾直赴四季晟景酒店"],"routeSummary":"","routeMapImg":"","routeMapCaption":""},{"id":"fl_0102_09","time":"07:58","title":"新娘下楼上车放 4 颗礼花，婚车发车出发回新郎家","location":"金地来大酒店 → 新郎家（双井村）","steps":["07:58 新郎接新娘下楼上车，金地来花炮手（郭云龙、彭伟阳、姜斌、王申龙）燃放 4 颗礼花弹","婚车队准时发车出发回新郎家；婚车走后，花炮车接上两位化妆师速回新郎家准备再放礼花","0号摄像车：王智","1号主婚车：王紫旭、叶彤","2号婚车：胡志超、张泓钰","3号婚车：嫂子、郭丽丽","4号婚车：两个孩子（夏明辉、月月）","5号婚车：马玉凤、郭春燕","6号婚车：刘汉军、王申龙"],"routeSummary":"金地来大酒店 → 绕长城环岛 → 果园西路（啤酒厂/老五中路口） → 101国道 → 新郎家｜高德 10.6 公里","routeMapImg":"./assets/route-02-back.png","routeMapCaption":"回程迎亲路线示意图（蓝线：金地来 → 长城环岛 → 城北啤酒厂/老五中 → 新郎家）","routeMapAfterStepIndex":1},{"id":"fl_0102_10","time":"08:08","title":"抵新郎家：放 16 支礼花、6 车开车门、挂门帘与祭拜长辈","location":"新郎家（密云双井村 · 停留休整至 09:38）","steps":["07:40 左右新郎家 8 位花炮手到位：彭伟阳、姜斌、郭云龙、郭明金、姜秀合、王庆新、王来兴、吴进国","新娘下车时同步燃放 16 支礼花弹与电子鞭炮","1号车开车门：郭春荣","2号车开车门：郭春兰","3号车开车门：王磊","4号车开车门：刘海英","5号车开车门：郭明金","6号车开车门：姜秀合","新人进门洗手仪式","伴郎胡志超在新郎家门口挂门帘","由男方爸爸、妈妈带新人进屋向爷爷奶奶相片与观音鞠三个躬（外人不参与）","新娘给男方爸爸、妈妈佩戴胸花，向男方父母敬茶并拍全家福（正式改口在典礼上进行）","喝热水暖身从容休整，准备出发赴酒店"],"routeSummary":"","routeMapImg":"","routeMapCaption":""},{"id":"fl_0102_11","time":"09:38","title":"从新郎家准时发车出发赴四季晟景，卡准 09:58 抵店","location":"新郎家（双井村） → 四季晟景密云店","steps":["09:38 从新郎家准时发车出发，经双井路、新南路、果园西路、西门外大街赴四季晟景密云店（3.1 公里，约 15 至 20 分钟）","同步通知酒店门口迎宾组就位；岳父、岳母与小姨从金地来酒店直接开车赴四季晟景汇合"],"routeSummary":"新郎家（双井村） → 双井路 → 新南路 → 果园西路 → 西门外大街 → 四季晟景密云店｜高德 3.1 公里 · 编队约 15 至 20 分钟","routeMapImg":"./assets/route-03-hotel.png","routeMapCaption":"赴典礼酒店实景路线（金线：新郎家 → 新南路/果园西路 → 四季晟景密云店 · 3.1 公里）","routeMapAfterStepIndex":0},{"id":"fl_0102_12","time":"09:58","title":"抵四季晟景丛林山也厅：放 8 支礼花、新娘换主纱与全员迎宾","location":"四季晟景婚礼艺术中心密云店 · 丛林山也厅（距典礼 60 分钟）","steps":["09:58 车队抵店，新娘下车时燃放 8 支礼花","新娘立刻进化妆间换主纱补妆（距 10:58 典礼刚好 60 分钟，抓紧节奏）","酒店门口迎宾（7人）：王庆新、王来兴、马鹏飞、郭明金、姜秀合、彭伟阳、王长青","屋内支桌（4人）：王庆兰、郭春华、王磊、姜斌（负责引导嘉宾入席）","礼台抄单（5人）：王来兴、王庆兰、彭伟阳、郭明金、姜斌","礼台收银（2人）：齐大志、刘海英","库房管理（1人）：郭春兰","把戒指盒交接给花童（何烁炜、王彧萱）家长保管","与司仪李超旭、主婚人王庆新、证婚人陈玉及上台讲话的岳父叶寿清最后核对流程","引女方亲友入座第一主桌，新亲桌由马玉凤、刘汉军陪同用餐（先上热茶温水，张泓钰在妈妈桌留座）"],"routeSummary":"","routeMapImg":"","routeMapCaption":""},{"id":"fl_0102_13","time":"10:58","title":"【铁定吉时】正式婚礼典礼开始（向舞台走放 6 支礼花）","location":"四季晟景丛林山也厅主舞台","steps":["10:58 准时开场，新人向舞台行进时燃放 6 支礼花","新人宣誓，花童（何烁炜、王彧萱）上台送戒指，交换戒指","主婚人王庆新致辞","证婚人陈玉致辞","岳父（叶寿清）代表女方父母上台讲话","感恩双方父母与正式改口环节（司仪现场引导完成）","手捧花定向送给郭丽丽","11:40 前圆满礼成，新人退场换敬酒服"],"routeSummary":"","routeMapImg":"","routeMapCaption":""},{"id":"fl_0102_14","time":"11:45","title":"第一波满酒：李海明引导，张泓钰、胡志超配合新人敬酒","location":"丛林山也厅 17 备 2 桌全场","steps":["首桌先敬女方所在第一主桌给足牌面","总经理李海明引导新人逐桌满酒，张泓钰、胡志超随行配合（新郎白酒抿口、新娘用桑葚汁微兑少许红酒）","敬完后新人回桌踏实吃两口并照应女方家人"],"routeSummary":"","routeMapImg":"","routeMapCaption":""},{"id":"fl_0102_15","time":"11:55","title":"第二波满酒：王庆新引导，张志国、郭春华配合父母紧跟敬酒","location":"丛林山也厅全场","steps":["第一波新人开始敬酒约 10 分钟后即紧跟着启动（不含总经理李海明）","由王庆新引导男方父母紧随其后逐桌答谢亲友","张志国、郭春华随行配合替父母满酒"],"routeSummary":"","routeMapImg":"","routeMapCaption":""},{"id":"fl_0102_16","time":"13:15","title":"礼毕送客、清点账本烟酒与专车送亲友回酒店（用不了 14:00 结束）","location":"四季晟景密云店 → 金地来大酒店","steps":["两波敬酒紧跟节奏加快，预计 13:15 至 13:30 左右即可圆满礼毕欢送来宾（用不了两点）","收银（齐大志、刘海英）与库房（郭春兰）当场清点收拢礼金账本、余烟余酒与礼服","接人送人待命组（郭明金、张志国、王来兴、王智、郭云龙）按需送女方亲友及长辈回酒店休息"],"routeSummary":"","routeMapImg":"","routeMapCaption":""},{"id":"fl_0102_17","time":"18:00","title":"男方家举办「谢支宴」，答谢全员执事与帮忙亲友","location":"新郎家 / 密云饭店（谢支宴）","steps":["正日当晚 18:00 举办「谢支宴」，郑重答谢总经理李海明及全体迎宾、支桌、抄单、收银、库房、花炮、车队与开车门亲友","新人与男方父母逐一敬茶致谢，核对礼账收尾与答谢收尾事宜"],"routeSummary":"","routeMapImg":"","routeMapCaption":""}]},
     query: '',
     activeTab: 'roster',
     theme: 'light',
-    refreshing: false
+    lastSyncMs: Date.now()
   };
 
   var ICONS = {
@@ -1745,6 +1719,93 @@
     '</div>' + dutiesHtml + timesHtml;
   }
 
+  // 拆解亲友分工条目的「左侧时间/时段标」与「旁边事件标题」，彻底杜绝挤窄折字
+  function parseRosterTimeAndEvent(grpKey, item) {
+    var role = String((item && item.role) || '').trim();
+    var note = String((item && item.note) || '').trim();
+
+    // 1. 岗位名本身以具体钟点开头（如「05:00 接送伴娘伴郎」）
+    var mRoleTime = role.match(/^(d{2}:d{2})s+(.+)$/);
+    if (mRoleTime) {
+      return { timeLabel: mRoleTime[1], eventTitle: mRoleTime[2].trim() };
+    }
+
+    // 2. 迎亲婚车车队（如「0号摄像车」「1号主婚车」）
+    var mFleet = role.match(/^([0-6]号)(.+)$/);
+    if (grpKey === 'fleet' && mFleet) {
+      return { timeLabel: mFleet[1] + '车', eventTitle: mFleet[2].trim() };
+    }
+
+    // 3. 新娘下车开车门（如「1号车开车门」）
+    var mDoor = role.match(/^([1-6]号车)(.+)$/);
+    if (grpKey === 'door_openers' && mDoor) {
+      return { timeLabel: mDoor[1], eventTitle: mDoor[2].trim() };
+    }
+
+    // 4. 任务说明里以具体钟点开头（如「07:30 到金地来…」「07:40 左右到位…」）
+    var mNoteTime = note.match(/^(d{2}:d{2})/);
+    if (mNoteTime) {
+      return { timeLabel: mNoteTime[1], eventTitle: role };
+    }
+
+    // 5. 清晨 / 酒店 / 典礼 / 满酒等语义时段标
+    if (role.indexOf('清晨') === 0) {
+      return { timeLabel: '清晨', eventTitle: role.replace(/^清晨/, '').trim() || role };
+    }
+    if (role.indexOf('第一波') >= 0) return { timeLabel: '11:45', eventTitle: role };
+    if (role.indexOf('第二波') >= 0) return { timeLabel: '11:55', eventTitle: role };
+    if (role.indexOf('新亲桌') >= 0) return { timeLabel: '午宴', eventTitle: role };
+    if (/^(酒店门口迎宾|屋内支桌|礼台抄单|礼台收银|库房管理)/.test(role)) {
+      return { timeLabel: '09:58', eventTitle: role };
+    }
+    if (/^(主婚人|证婚人|女方父母代表讲话|花童|婚庆司仪)/.test(role)) {
+      return { timeLabel: '10:58', eventTitle: role };
+    }
+    return { timeLabel: '全程', eventTitle: role };
+  }
+
+  // 收集全量真实亲友纯姓名白名单，用于自动提炼正日时间轴各节点「负责人」独立层
+  function buildKnownPeoplePool() {
+    var groups = (state.data && state.data.rosterGroups) || [];
+    var groom = (state.data && state.data.groomName) || '王紫旭';
+    var bride = (state.data && state.data.brideName) || '叶彤';
+    var seen = Object.create(null);
+    var list = [];
+    groups.forEach(function (g) {
+      (g.items || []).forEach(function (it) {
+        (it.names || []).forEach(function (raw) {
+          var pure = extractPureName(raw);
+          if (!pure || pure.length < 2 || pure === groom || pure === bride || pure.indexOf('两个孩子') === 0) return;
+          if (!seen[pure]) {
+            seen[pure] = true;
+            list.push(pure);
+          }
+        });
+      });
+    });
+    // 按名称长度降序，避免短名误截长名
+    list.sort(function (a, b) { return b.length - a.length; });
+    return list;
+  }
+
+  function extractEventPeople(ev, knownPool) {
+    var fullText = [ev.title || ''].concat(Array.isArray(ev.steps) ? ev.steps : []).join(' ');
+    var hits = [];
+    knownPool.forEach(function (name) {
+      var pos = fullText.indexOf(name);
+      if (pos >= 0) {
+        hits.push({ name: name, pos: pos });
+      }
+    });
+    hits.sort(function (a, b) { return a.pos - b.pos; });
+    var names = hits.map(function (h) { return h.name; });
+    if (!names.length) {
+      if (fullText.indexOf('迎宾组') >= 0) names.push('迎宾组');
+      if (fullText.indexOf('发车') >= 0 || fullText.indexOf('车队') >= 0) names.unshift('王智');
+    }
+    return names;
+  }
+
   function renderRoster() {
     var stack = document.getElementById('rosterStack');
     if (!stack) return;
@@ -1753,43 +1814,37 @@
 
     stack.innerHTML = groups.map(function (grp, gIdx) {
       var items = grp.items || [];
-      var isDoorGroup = grp.key === 'door_openers';
       var groupHasHit = !q || items.some(function (it) {
         return textMatchesQuery(it.role, q) || textMatchesQuery(it.note, q) ||
           (it.names || []).some(function (n) { return textMatchesQuery(n, q); });
       });
 
-      var bodyHtml = '';
-      if (isDoorGroup) {
-        bodyHtml = '<div class="door-roster-grid">' + items.map(function (it) {
-          var carTxt = String(it.role || '').replace(/开车门$/, '');
-          var personRaw = (it.names && it.names[0]) || '';
-          var pure = extractPureName(personRaw);
-          var hit = q && (textMatchesQuery(personRaw, q) || textMatchesQuery(it.role, q));
-          return '<button type="button" class="door-roster-cell' + (q ? (hit ? ' is-hit' : ' is-dimmed') : '') + '" data-act="pick-name" data-name="' + esc(pure) + '">' +
-            '<span class="door-roster-car">' + esc(carTxt) + '</span>' +
-            '<span class="door-roster-person">' + esc(personRaw) + '</span>' +
-          '</button>';
-        }).join('') + '</div>';
-      } else {
-        bodyHtml = '<div class="roster-rows">' + items.map(function (it) {
-          var rowHit = q && (textMatchesQuery(it.role, q) || textMatchesQuery(it.note, q) ||
-            (it.names || []).some(function (n) { return textMatchesQuery(n, q); }));
-          var isLeadRole = String(it.role || '').indexOf('1号') === 0 || String(it.role || '').indexOf('总经理') === 0;
-          var chipsHtml = (it.names || []).map(function (n) {
-            var pure = extractPureName(n);
-            var chipHit = q && textMatchesQuery(n, q);
-            return '<button type="button" class="name-chip' + (chipHit ? ' is-hit' : '') + '" data-act="pick-name" data-name="' + esc(pure) + '">' + esc(n) + '</button>';
-          }).join('');
-          return '<div class="roster-item-row' + (q ? (rowHit ? ' is-matched' : ' is-dimmed') : '') + '">' +
-            '<div class="roster-item-main">' +
-              '<div class="roster-role-lbl' + (isLeadRole ? ' is-lead' : '') + '">' + esc(it.role) + '</div>' +
-              '<div class="roster-names-wrap">' + chipsHtml + '</div>' +
+      var axisHtml = '<div class="r-axis-list">' + items.map(function (it) {
+        var parsed = parseRosterTimeAndEvent(grp.key, it);
+        var rowHit = q && (textMatchesQuery(it.role, q) || textMatchesQuery(it.note, q) ||
+          (it.names || []).some(function (n) { return textMatchesQuery(n, q); }));
+        var isLeadRole = String(it.role || '').indexOf('1号') === 0 || String(it.role || '').indexOf('总经理') === 0;
+        var chipsHtml = (it.names || []).map(function (n) {
+          var pure = extractPureName(n);
+          var chipHit = q && textMatchesQuery(n, q);
+          return '<button type="button" class="name-chip' + (chipHit ? ' is-hit' : '') + '" data-act="pick-name" data-name="' + esc(pure) + '">' + esc(n) + '</button>';
+        }).join('');
+
+        return '<div class="r-axis-item' + (isLeadRole ? ' is-lead' : '') + (q ? (rowHit ? ' is-matched' : ' is-dimmed') : '') + '">' +
+          '<span class="r-axis-dot" aria-hidden="true"></span>' +
+          '<div class="r-axis-body">' +
+            '<div class="r-axis-head">' +
+              '<span class="r-axis-time">' + esc(parsed.timeLabel) + '</span>' +
+              '<span class="r-axis-event">' + highlightQueryHtml(parsed.eventTitle, q) + '</span>' +
             '</div>' +
-            (it.note ? '<div class="roster-item-note">' + highlightQueryHtml(it.note, q) + '</div>' : '') +
-          '</div>';
-        }).join('') + '</div>';
-      }
+            '<div class="axis-people-row">' +
+              '<span class="axis-people-lbl">负责人</span>' +
+              chipsHtml +
+            '</div>' +
+            (it.note ? '<div class="r-axis-task">' + highlightQueryHtml(it.note, q) + '</div>' : '') +
+          '</div>' +
+        '</div>';
+      }).join('') + '</div>';
 
       return '<article class="roster-group-card' + (q && !groupHasHit ? ' is-dimmed' : '') + '" data-roster-grp="' + esc(grp.key) + '">' +
         '<div class="roster-group-hd">' +
@@ -1799,7 +1854,7 @@
           '</div>' +
           '<span class="roster-group-cnt">' + items.length + ' 项</span>' +
         '</div>' +
-        bodyHtml +
+        axisHtml +
       '</article>';
     }).join('');
   }
@@ -1917,29 +1972,59 @@
 
   function renderTimeline() {
     var stack = document.getElementById('timelineStack');
+    var banner = document.getElementById('tlFilterBanner');
     if (!stack) return;
     var q = normQuery(state.query);
     var events = (state.data && state.data.events) || [];
+    var knownPool = buildKnownPeoplePool();
+    var hitCount = 0;
+
     stack.innerHTML = events.map(function (ev) {
       var sp = splitAuspTitle(ev.title);
       var isAusp = Boolean(sp.badge);
       var loc = String(ev.location || '').trim();
-      var locInline = loc && loc.length <= 13;
+      var people = extractEventPeople(ev, knownPool);
       var cardHit = q && (textMatchesQuery(ev.title, q) || textMatchesQuery(loc, q) ||
+        people.some(function (p) { return textMatchesQuery(p, q); }) ||
         (ev.steps || []).some(function (s) { return textMatchesQuery(s, q); }));
-      return '<article class="tl-card' + (isAusp ? ' is-ausp' : '') + (q ? (cardHit ? ' is-hit' : ' is-dimmed') : '') + '" id="ev-' + esc(ev.id) + '" data-ev-id="' + esc(ev.id) + '">' +
-        '<div class="tl-eyebrow">' +
-          '<div class="tl-clock-wrap">' +
+      if (cardHit) hitCount++;
+
+      var peopleHtml = people.length
+        ? '<div class="tl-people-box"><div class="axis-people-row">' +
+            '<span class="axis-people-lbl">负责人</span>' +
+            people.map(function (nm) {
+              var hit = q && textMatchesQuery(nm, q);
+              return '<button type="button" class="name-chip' + (hit ? ' is-hit' : '') + '" data-act="pick-name" data-name="' + esc(nm) + '">' + esc(nm) + '</button>';
+            }).join('') +
+          '</div></div>'
+        : '';
+
+      return '<div class="vtl-node' + (isAusp ? ' is-ausp' : '') + (q ? (cardHit ? ' is-hit' : ' is-dimmed') : '') + '" id="ev-' + esc(ev.id) + '" data-ev-id="' + esc(ev.id) + '">' +
+        '<span class="vtl-dot" aria-hidden="true"></span>' +
+        '<article class="tl-card">' +
+          '<div class="tl-head-row">' +
             '<span class="tl-clock">' + esc(ev.time || '待定') + '</span>' +
-            (sp.badge ? '<span class="tl-ausp-tag">' + esc(sp.badge) + '</span>' : '') +
+            '<div class="tl-title-wrap"><h3 class="tl-title">' + highlightQueryHtml(sp.cleanTitle, q) +
+              (sp.badge ? '<span class="tl-ausp-tag">' + esc(sp.badge) + '</span>' : '') +
+            '</h3></div>' +
           '</div>' +
-          (locInline ? '<span class="tl-loc">' + ICONS.pin + '<span>' + esc(loc) + '</span></span>' : '') +
-        '</div>' +
-        '<h3 class="tl-title">' + highlightQueryHtml(sp.cleanTitle, q) + '</h3>' +
-        (!locInline && loc ? '<div class="tl-loc-sub">' + ICONS.pin + '<span>' + esc(loc) + '</span></div>' : '') +
-        renderEventBlocks(ev, q) +
-      '</article>';
+          peopleHtml +
+          (loc ? '<div class="tl-loc-sub">' + ICONS.pin + '<span>' + esc(loc) + '</span></div>' : '') +
+          renderEventBlocks(ev, q) +
+        '</article>' +
+      '</div>';
     }).join('');
+
+    if (banner) {
+      if (q) {
+        banner.classList.add('is-show');
+        banner.innerHTML = '<span>已高亮 <strong>' + esc(q) + '</strong> 相关节点（共 ' + hitCount + ' 处）</span>' +
+          '<button type="button" class="my-duty-reset" data-act="clear-filter">看全部</button>';
+      } else {
+        banner.classList.remove('is-show');
+        banner.innerHTML = '';
+      }
+    }
   }
 
   function renderCoverIfUpdated() {
@@ -1963,8 +2048,6 @@
         inner.appendChild(imgEl);
       }
     }
-    var syncTxt = document.getElementById('syncTimeTxt');
-    if (syncTxt) syncTxt.textContent = '实时同步 · ' + (d.updatedAt || d.syncedAt || '');
   }
 
   function renderAll() {
@@ -1977,46 +2060,19 @@
     renderTimeline();
   }
 
-  function copyGroupNotice() {
-    var d = state.data || {};
-    var lines = [
-      '【' + (d.coupleNames || '王紫旭 & 叶彤') + ' · 婚礼亲友流程与分工手册】',
-      '',
-      '日期：' + (d.weddingDateText || '2027年1月2日 · 农历十一月廿五 · 上午 10:58 典礼'),
-      '地点：' + (d.venueFull || '四季晟景婚礼艺术中心密云店 · 丛林山也厅'),
-      '',
-      '点开下方手册链接，点自己的名字就能 3 秒查清分工与正日时刻（含接亲实景路线图）：',
-      SHARE_URL,
-      '',
-      '良辰佳日，感念各位长辈与亲友一路操劳相助！'
-    ];
-    var text = lines.join('\n');
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () {
-        showToast('已复制发群通知，去微信群粘贴即可');
-      }).catch(function () {
-        fallbackCopy(text);
-      });
-    } else {
-      fallbackCopy(text);
-    }
-  }
-
-  function fallbackCopy(text) {
-    try {
-      var ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.focus();
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-      showToast('已复制发群通知，去微信群粘贴即可');
-    } catch (e) {
-      showToast('请长按地址栏复制链接发群');
-    }
+  function silentSyncLatest() {
+    if (!DATA_URL) return;
+    if (Date.now() - state.lastSyncMs < 90000) return;
+    state.lastSyncMs = Date.now();
+    fetch(DATA_URL + '?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) return null; return r.json(); })
+      .then(function (j) {
+        if (j && j.ok && j.updatedAt && j.updatedAt !== (state.data && state.data.updatedAt)) {
+          state.data = j;
+          renderAll();
+        }
+      })
+      .catch(function () {});
   }
 
   function setQuery(nextQ) {
@@ -2087,9 +2143,11 @@
           setQuery('');
         } else {
           setQuery(nm);
-          var panel = document.getElementById('myDutyPanel');
-          if (panel && panel.getBoundingClientRect().top < 58) {
-            scrollInstantToEl('secRoster');
+          if (state.activeTab === 'roster') {
+            var panel = document.getElementById('myDutyPanel');
+            if (panel && panel.getBoundingClientRect().top < 58) {
+              scrollInstantToEl('secRoster');
+            }
           }
         }
       } else if (act === 'clear-filter') {
@@ -2100,8 +2158,6 @@
         scrollInstantToEl('ev-' + evId);
       } else if (act === 'open-img') {
         window.__wbk.openLightbox(btn.getAttribute('data-img') || '', btn.getAttribute('data-cap') || '');
-      } else if (act === 'copy-notice') {
-        copyGroupNotice();
       }
     });
   }
@@ -2233,11 +2289,12 @@
     closeLightbox: function () {
       var box = document.getElementById('lightbox');
       if (box) box.classList.remove('open');
-    },
-    refresh: function () {
-      location.reload();
     }
   };
+
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) silentSyncLatest();
+  });
 
   window.addEventListener('keydown', function (ev) {
     if (ev.key === 'Escape') window.__wbk.closeLightbox();
