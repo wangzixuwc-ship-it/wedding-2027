@@ -40,7 +40,7 @@
     --ink-2: #4D453D;
     --ink-3: #857B70;
     --nav-bg: rgba(250, 247, 242, 0.92);
-    --btn-dark-bg: #231C17;
+    --btn-dark-bg: #2A231D;
     --btn-dark-ink: #FAF7F2;
     --art-img: url('./assets/wedding-header-light.webp');
   }
@@ -158,7 +158,7 @@
     position: relative;
     width: 100%;
     aspect-ratio: 1100 / 1542;
-    max-height: calc(100svh - 200px);
+    max-height: calc(100svh - 224px);
     border-radius: 17px;
     overflow: hidden;
     background:
@@ -459,8 +459,115 @@
     line-height: 1.42;
   }
 
+  /* 高定极克制细线轻胶囊实时倒计时（等宽数字防抖动，不挤压上方婚纱画幅） */
+  .cover-countdown {
+    margin: 8px auto 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 25px;
+    padding: 0 11px;
+    border-radius: 999px;
+    border: 1px solid var(--gold-line);
+    background: var(--gold-soft);
+    font-size: 11.5px;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    max-width: 100%;
+  }
+
+  html[data-theme="dark"] .cover-countdown {
+    border-color: rgba(217, 183, 123, 0.34);
+    background: rgba(217, 183, 123, 0.11);
+    color: #DFD4C4;
+  }
+
+  .cover-countdown.is-wedding-day {
+    border-color: var(--crimson-line);
+    background: var(--crimson-soft);
+  }
+
+  .cover-cd-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--crimson);
+    flex-shrink: 0;
+    animation: cdPulse 2.4s ease-in-out infinite;
+  }
+
+  @keyframes cdPulse {
+    0%, 100% { opacity: 0.48; transform: scale(0.92); }
+    50% { opacity: 1; transform: scale(1.08); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cover-cd-dot, .cover-scroll-cue svg { animation: none !important; }
+  }
+
+  .cover-cd-text {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 1px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cover-cd-lbl {
+    color: var(--ink-3);
+    font-weight: 450;
+    margin-right: 4px;
+  }
+
+  html[data-theme="dark"] .cover-cd-lbl {
+    color: #B4A898;
+  }
+
+  .cover-cd-num {
+    font-weight: 700;
+    font-size: 12.5px;
+    color: var(--gold);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.01em;
+    margin-left: 2px;
+  }
+
+  .cover-cd-num:first-of-type {
+    margin-left: 0;
+  }
+
+  .cover-cd-unit {
+    font-size: 10.5px;
+    color: var(--ink-3);
+    font-weight: 450;
+    margin: 0 2px 0 1px;
+  }
+
+  .cover-cd-unit:last-child {
+    margin-right: 0;
+  }
+
+  html[data-theme="dark"] .cover-cd-unit {
+    color: #A89C8C;
+  }
+
+  .cover-cd-celebrate {
+    font-weight: 600;
+    color: var(--crimson);
+    letter-spacing: 0.06em;
+  }
+
+  .cover-cd-sep {
+    margin: 0 5px;
+    color: var(--gold);
+    opacity: 0.7;
+  }
+
   .cover-actions {
-    margin: 12px auto 0;
+    margin: 10px auto 0;
     width: 100%;
     max-width: 344px;
     display: grid;
@@ -515,6 +622,10 @@
     text-decoration: none;
     padding: 2px 10px;
     line-height: 1.4;
+  }
+
+  html[data-theme="dark"] .cover-scroll-cue {
+    color: #A89D8F;
   }
 
   @keyframes gentleBob {
@@ -1578,6 +1689,11 @@
       <p class="cover-meta-date">2027年1月2日 · 农历十一月廿五 · 上午 10:58 典礼</p>
       <p class="cover-meta-venue">四季晟景婚礼艺术中心密云店 · 丛林山也厅</p>
 
+      <div class="cover-countdown" id="weddingCountdown" aria-label="婚礼典礼倒计时">
+        <span class="cover-cd-dot" aria-hidden="true"></span>
+        <span class="cover-cd-text" id="weddingCountdownText"><span class="cover-cd-lbl">距离婚礼还有</span><strong class="cover-cd-num">--</strong><span class="cover-cd-unit">天</span><strong class="cover-cd-num">--</strong><span class="cover-cd-unit">时</span><strong class="cover-cd-num">--</strong><span class="cover-cd-unit">分</span><strong class="cover-cd-num">--</strong><span class="cover-cd-unit">秒</span></span>
+      </div>
+
       <div class="cover-actions">
         <button type="button" class="cover-cta is-primary" data-act="goto-roster">看我的分工</button>
         <button type="button" class="cover-cta is-secondary" data-act="goto-timeline">看正日时间轴</button>
@@ -1672,7 +1788,7 @@
   var CN_NUMS = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
 
   var state = {
-    data: {"ok":true,"mode":"guest_booklet","syncedAt":"2026-12-30 11:43","updatedAt":"2026-12-30 10:57","groomName":"王紫旭","brideName":"叶彤","coupleNames":"王紫旭 \u0026 叶彤","weddingTitle":"王紫旭 · 叶彤 新婚庆典","kickerText":"新婚庆典 · 亲友流程与分工手册","weddingDateText":"2027年1月2日 · 农历十一月廿五 · 上午 10:58 典礼","venueFull":"四季晟景婚礼艺术中心密云店 · 丛林山也厅","dayWeather":"晴 -8℃ 至 0℃ · 重度防寒","daySummary":"1月2日 周六 · 婚礼正日（06:00 接亲 · 09:58 抵店 · 10:58 典礼 · 18:00 谢支宴）","coverImage":"./assets/wedding-cover.jpg","coverUrl":"./assets/wedding-cover.jpg","hasCustomCover":true,"fallbackArtLight":"./assets/wedding-header-light.webp","fallbackArtDark":"./assets/wedding-header-dark.webp","shareThumbPath":"./assets/wedding-cover.jpg","rosterGroups":[{"key":"leadership","title":"总控与典礼主礼","items":[{"role":"总经理（总控）","names":["李海明"],"note":""},{"role":"婚庆司仪","names":["李超旭"],"note":""},{"role":"主婚人","names":["王庆新"],"note":""},{"role":"证婚人","names":["陈玉"],"note":""},{"role":"女方父母代表讲话","names":["叶寿清（岳父）"],"note":""},{"role":"伴郎","names":["胡志超"],"note":""},{"role":"伴娘","names":["张泓钰"],"note":""},{"role":"花童","names":["何烁炜","王彧萱"],"note":""}]},{"key":"fleet","title":"迎亲婚车车队（一车一行）","items":[{"role":"0号摄像车","names":["王智"],"note":"05:00 去四季晟景接婚车队，05:30 前到家门口布置婚车"},{"role":"1号主婚车","names":["王紫旭","叶彤"],"note":""},{"role":"2号婚车","names":["胡志超","张泓钰"],"note":""},{"role":"3号婚车","names":["嫂子","郭丽丽"],"note":""},{"role":"4号婚车","names":["两个孩子（夏明辉、月月）"],"note":""},{"role":"5号婚车","names":["马玉凤","郭春燕"],"note":""},{"role":"6号婚车","names":["刘汉军","王申龙"],"note":""}]},{"key":"door_openers","title":"新娘下车开车门（一车一人）","items":[{"role":"1号车开车门","names":["郭春荣"],"note":""},{"role":"2号车开车门","names":["郭春兰"],"note":""},{"role":"3号车开车门","names":["王磊"],"note":""},{"role":"4号车开车门","names":["刘海英"],"note":""},{"role":"5号车开车门","names":["郭明金"],"note":""},{"role":"6号车开车门","names":["姜秀合"],"note":""}]},{"key":"fireworks","title":"礼花与清晨早餐接送","items":[{"role":"清晨送热早餐","names":["郭云龙"],"note":"接人前送提前备好的包子、烧饼、豆浆"},{"role":"05:00 接送伴娘伴郎","names":["郭春华"],"note":"送张泓钰 05:00 到金地来，并把伴郎胡志超接回家"},{"role":"05:00 酒店陪同伴娘","names":["郭丽丽"],"note":"05:00 到金地来陪同张泓钰"},{"role":"金地来花炮手（4颗）","names":["郭云龙","彭伟阳","姜斌","王申龙"],"note":"07:30 到金地来；上车放 4 颗，婚车走后接上两位化妆师速回家"},{"role":"新郎家花炮手（16支）","names":["彭伟阳","姜斌","郭云龙","郭明金","姜秀合","王庆新","王来兴","吴进国"],"note":"07:40 左右到位，新娘下车放 16 支（酒店下车 8 支、入场 6 支）"}]},{"key":"hotel_service","title":"酒店迎宾、支桌、抄单与后勤","items":[{"role":"酒店门口迎宾","names":["王庆新","王来兴","马鹏飞","郭明金","姜秀合","彭伟阳","王长青"],"note":""},{"role":"屋内支桌（引导嘉宾入席）","names":["王庆兰","郭春华","王磊","姜斌"],"note":""},{"role":"礼台抄单","names":["王来兴","王庆兰","彭伟阳","郭明金","姜斌"],"note":""},{"role":"礼台收银","names":["齐大志","刘海英"],"note":""},{"role":"库房管理","names":["郭春兰"],"note":""},{"role":"接人送人待命","names":["郭明金","张志国","王来兴","王智","郭云龙"],"note":""}]},{"key":"banquet_toast","title":"新亲陪桌与两波满酒","items":[{"role":"新亲桌陪同用餐","names":["马玉凤","刘汉军"],"note":""},{"role":"第一波（新人满酒）","names":["李海明（引导）","张泓钰（配合）","胡志超（配合）"],"note":""},{"role":"第二波（父母满酒）","names":["王庆新（引导）","张志国（配合）","郭春华（配合）"],"note":""}]}],"events":[{"id":"fl_0102_01","time":"05:00","title":"伴娘伴郎接送、酒店早妆与王智领婚车队","location":"新郎家 · 金地来大酒店 · 四季晟景","steps":["郭春华送伴娘张泓钰 05:00 到金地来大酒店，并顺路从金地来把伴郎胡志超接回新郎家","郭丽丽 05:00 到金地来大酒店陪同伴娘张泓钰","去接人前，由郭云龙把提前备好的热早餐（包子、烧饼、豆浆）送到位","王智 05:00 去四季晟景接 6 辆婚车队，05:30 前必须带到新郎家门口布置婚车","主化妆师在酒店为新娘化早妆；副化妆师先画岳母，再随专车回新郎家先画新郎王紫旭、后画男方妈妈","伴郎胡志超带上互动红包随身保管"],"routeSummary":"","routeMapImg":"","routeMapCaption":""},{"id":"fl_0102_07","time":"06:00","title":"【铁定吉时】婚车准时从新郎家发车出发接亲","location":"新郎家（双井村） → 金地来大酒店","steps":["06:00 整从新郎家准时发车出发，走外环、兴盛南路、101 国道、新中街赴金地来大酒店（7.9 公里，编队约 20 至 25 分钟）","出发前清点：戒指盒、手捧花、暖宝宝、长羽绒服，伴郎带上互动红包","0号摄像车：王智领队","1号主婚车：王紫旭","2号婚车：胡志超","3号婚车：去程空车（留接嫂子、郭丽丽）","4号婚车：去程空车（留接两个孩子）","5号婚车：马玉凤、郭春燕","6号婚车：刘汉军、王申龙"],"routeSummary":"新郎家（双井村） → 外环/兴盛南路 → 101国道 → 新南路/新中街 → 金地来大酒店｜高德 7.9 公里 · 编队约 20 至 25 分钟","routeMapImg":"./assets/route-01-go.png","routeMapCaption":"去程接亲实景路线（红线：新郎家 → 外环/兴盛南路 → 101国道 → 金地来大酒店 · 7.9 公里）","routeMapAfterStepIndex":0},{"id":"fl_0102_08","time":"06:25","title":"抵金地来酒店吃早餐迎亲，07:30 花炮手到位","location":"金地来大酒店","steps":["早到酒店则在沙发享用提前备好的热早餐（包子、烧饼、豆浆）从容等候新娘完妆","新娘完妆后上楼堵门抢亲，伴郎发互动红包","找婚鞋，新郎替新娘穿鞋","新人互戴胸花，新郎给岳父、岳母佩戴胸花","向岳父、岳母敬茶并拍女方全家福（正式改口环节安排在典礼舞台上进行）","07:30 左右金地来花炮手（郭云龙、彭伟阳、姜斌、王申龙）到位准备","注：按女方习俗长辈不送亲，岳父、岳母与小姨不坐婚车去新郎家，留在酒店休整后自驾直赴四季晟景酒店"],"routeSummary":"","routeMapImg":"","routeMapCaption":""},{"id":"fl_0102_09","time":"07:58","title":"新娘下楼上车放 4 颗礼花，婚车发车出发回新郎家","location":"金地来大酒店 → 新郎家（双井村）","steps":["07:58 新郎接新娘下楼上车，金地来花炮手（郭云龙、彭伟阳、姜斌、王申龙）燃放 4 颗礼花弹","婚车队准时发车出发回新郎家；婚车走后，花炮车接上两位化妆师速回新郎家准备再放礼花","0号摄像车：王智","1号主婚车：王紫旭、叶彤","2号婚车：胡志超、张泓钰","3号婚车：嫂子、郭丽丽","4号婚车：两个孩子（夏明辉、月月）","5号婚车：马玉凤、郭春燕","6号婚车：刘汉军、王申龙"],"routeSummary":"金地来大酒店 → 绕长城环岛 → 果园西路（啤酒厂/老五中路口） → 101国道 → 新郎家｜高德 10.6 公里","routeMapImg":"./assets/route-02-back.png","routeMapCaption":"回程迎亲路线示意图（蓝线：金地来 → 长城环岛 → 城北啤酒厂/老五中 → 新郎家）","routeMapAfterStepIndex":1},{"id":"fl_0102_10","time":"08:08","title":"抵新郎家：放 16 支礼花、6 车开车门、挂门帘与祭拜长辈","location":"新郎家（密云双井村 · 停留休整至 09:38）","steps":["07:40 左右新郎家 8 位花炮手到位：彭伟阳、姜斌、郭云龙、郭明金、姜秀合、王庆新、王来兴、吴进国","新娘下车时同步燃放 16 支礼花弹与电子鞭炮","1号车开车门：郭春荣","2号车开车门：郭春兰","3号车开车门：王磊","4号车开车门：刘海英","5号车开车门：郭明金","6号车开车门：姜秀合","新人进门洗手仪式","伴郎胡志超在新郎家门口挂门帘","由男方爸爸、妈妈带新人进屋向爷爷奶奶相片与观音鞠三个躬（外人不参与）","新娘给男方爸爸、妈妈佩戴胸花，向男方父母敬茶并拍全家福（正式改口在典礼上进行）","喝热水暖身从容休整，准备出发赴酒店"],"routeSummary":"","routeMapImg":"","routeMapCaption":""},{"id":"fl_0102_11","time":"09:38","title":"从新郎家准时发车出发赴四季晟景，卡准 09:58 抵店","location":"新郎家（双井村） → 四季晟景密云店","steps":["09:38 从新郎家准时发车出发，经双井路、新南路、果园西路、西门外大街赴四季晟景密云店（3.1 公里，约 15 至 20 分钟）","同步通知酒店门口迎宾组就位；岳父、岳母与小姨从金地来酒店直接开车赴四季晟景汇合"],"routeSummary":"新郎家（双井村） → 双井路 → 新南路 → 果园西路 → 西门外大街 → 四季晟景密云店｜高德 3.1 公里 · 编队约 15 至 20 分钟","routeMapImg":"./assets/route-03-hotel.png","routeMapCaption":"赴典礼酒店实景路线（金线：新郎家 → 新南路/果园西路 → 四季晟景密云店 · 3.1 公里）","routeMapAfterStepIndex":0},{"id":"fl_0102_12","time":"09:58","title":"抵四季晟景丛林山也厅：放 8 支礼花、新娘换主纱与全员迎宾","location":"四季晟景婚礼艺术中心密云店 · 丛林山也厅（距典礼 60 分钟）","steps":["09:58 车队抵店，新娘下车时燃放 8 支礼花","新娘立刻进化妆间换主纱补妆（距 10:58 典礼刚好 60 分钟，抓紧节奏）","酒店门口迎宾（7人）：王庆新、王来兴、马鹏飞、郭明金、姜秀合、彭伟阳、王长青","屋内支桌（4人）：王庆兰、郭春华、王磊、姜斌（负责引导嘉宾入席）","礼台抄单（5人）：王来兴、王庆兰、彭伟阳、郭明金、姜斌","礼台收银（2人）：齐大志、刘海英","库房管理（1人）：郭春兰","把戒指盒交接给花童（何烁炜、王彧萱）家长保管","与司仪李超旭、主婚人王庆新、证婚人陈玉及上台讲话的岳父叶寿清最后核对流程","引女方亲友入座第一主桌，新亲桌由马玉凤、刘汉军陪同用餐（先上热茶温水，张泓钰在妈妈桌留座）"],"routeSummary":"","routeMapImg":"","routeMapCaption":""},{"id":"fl_0102_13","time":"10:58","title":"【铁定吉时】正式婚礼典礼开始（向舞台走放 6 支礼花）","location":"四季晟景丛林山也厅主舞台","steps":["10:58 准时开场，新人向舞台行进时燃放 6 支礼花","新人宣誓，花童（何烁炜、王彧萱）上台送戒指，交换戒指","主婚人王庆新致辞","证婚人陈玉致辞","岳父（叶寿清）代表女方父母上台讲话","感恩双方父母与正式改口环节（司仪现场引导完成）","手捧花定向送给郭丽丽","11:40 前圆满礼成，新人退场换敬酒服"],"routeSummary":"","routeMapImg":"","routeMapCaption":""},{"id":"fl_0102_14","time":"11:45","title":"第一波满酒：李海明引导，张泓钰、胡志超配合新人敬酒","location":"丛林山也厅 17 备 2 桌全场","steps":["首桌先敬女方所在第一主桌给足牌面","总经理李海明引导新人逐桌满酒，张泓钰、胡志超随行配合（新郎白酒抿口、新娘用桑葚汁微兑少许红酒）","敬完后新人回桌踏实吃两口并照应女方家人"],"routeSummary":"","routeMapImg":"","routeMapCaption":""},{"id":"fl_0102_15","time":"11:55","title":"第二波满酒：王庆新引导，张志国、郭春华配合父母紧跟敬酒","location":"丛林山也厅全场","steps":["第一波新人开始敬酒约 10 分钟后即紧跟着启动（不含总经理李海明）","由王庆新引导男方父母紧随其后逐桌答谢亲友","张志国、郭春华随行配合替父母满酒"],"routeSummary":"","routeMapImg":"","routeMapCaption":""},{"id":"fl_0102_16","time":"13:15","title":"礼毕送客、清点账本烟酒与专车送亲友回酒店（用不了 14:00 结束）","location":"四季晟景密云店 → 金地来大酒店","steps":["两波敬酒紧跟节奏加快，预计 13:15 至 13:30 左右即可圆满礼毕欢送来宾（用不了两点）","收银（齐大志、刘海英）与库房（郭春兰）当场清点收拢礼金账本、余烟余酒与礼服","接人送人待命组（郭明金、张志国、王来兴、王智、郭云龙）按需送女方亲友及长辈回酒店休息"],"routeSummary":"","routeMapImg":"","routeMapCaption":""},{"id":"fl_0102_17","time":"18:00","title":"男方家举办「谢支宴」，答谢全员执事与帮忙亲友","location":"新郎家 / 密云饭店（谢支宴）","steps":["正日当晚 18:00 举办「谢支宴」，郑重答谢总经理李海明及全体迎宾、支桌、抄单、收银、库房、花炮、车队与开车门亲友","新人与男方父母逐一敬茶致谢，核对礼账收尾与答谢收尾事宜"],"routeSummary":"","routeMapImg":"","routeMapCaption":""}]},
+    data: {"ok":true,"mode":"guest_booklet","syncedAt":"2026-12-30 11:48","updatedAt":"2026-12-30 10:57","groomName":"王紫旭","brideName":"叶彤","coupleNames":"王紫旭 \u0026 叶彤","weddingTitle":"王紫旭 · 叶彤 新婚庆典","kickerText":"新婚庆典 · 亲友流程与分工手册","weddingDateText":"2027年1月2日 · 农历十一月廿五 · 上午 10:58 典礼","venueFull":"四季晟景婚礼艺术中心密云店 · 丛林山也厅","dayWeather":"晴 -8℃ 至 0℃ · 重度防寒","daySummary":"1月2日 周六 · 婚礼正日（06:00 接亲 · 09:58 抵店 · 10:58 典礼 · 18:00 谢支宴）","coverImage":"./assets/wedding-cover.jpg","coverUrl":"./assets/wedding-cover.jpg","hasCustomCover":true,"fallbackArtLight":"./assets/wedding-header-light.webp","fallbackArtDark":"./assets/wedding-header-dark.webp","shareThumbPath":"./assets/wedding-cover.jpg","rosterGroups":[{"key":"leadership","title":"总控与典礼主礼","items":[{"role":"总经理（总控）","names":["李海明"],"note":""},{"role":"婚庆司仪","names":["李超旭"],"note":""},{"role":"主婚人","names":["王庆新"],"note":""},{"role":"证婚人","names":["陈玉"],"note":""},{"role":"女方父母代表讲话","names":["叶寿清（岳父）"],"note":""},{"role":"伴郎","names":["胡志超"],"note":""},{"role":"伴娘","names":["张泓钰"],"note":""},{"role":"花童","names":["何烁炜","王彧萱"],"note":""}]},{"key":"fleet","title":"迎亲婚车车队（一车一行）","items":[{"role":"0号摄像车","names":["王智"],"note":"05:00 去四季晟景接婚车队，05:30 前到家门口布置婚车"},{"role":"1号主婚车","names":["王紫旭","叶彤"],"note":""},{"role":"2号婚车","names":["胡志超","张泓钰"],"note":""},{"role":"3号婚车","names":["嫂子","郭丽丽"],"note":""},{"role":"4号婚车","names":["两个孩子（夏明辉、月月）"],"note":""},{"role":"5号婚车","names":["马玉凤","郭春燕"],"note":""},{"role":"6号婚车","names":["刘汉军","王申龙"],"note":""}]},{"key":"door_openers","title":"新娘下车开车门（一车一人）","items":[{"role":"1号车开车门","names":["郭春荣"],"note":""},{"role":"2号车开车门","names":["郭春兰"],"note":""},{"role":"3号车开车门","names":["王磊"],"note":""},{"role":"4号车开车门","names":["刘海英"],"note":""},{"role":"5号车开车门","names":["郭明金"],"note":""},{"role":"6号车开车门","names":["姜秀合"],"note":""}]},{"key":"fireworks","title":"礼花与清晨早餐接送","items":[{"role":"清晨送热早餐","names":["郭云龙"],"note":"接人前送提前备好的包子、烧饼、豆浆"},{"role":"05:00 接送伴娘伴郎","names":["郭春华"],"note":"送张泓钰 05:00 到金地来，并把伴郎胡志超接回家"},{"role":"05:00 酒店陪同伴娘","names":["郭丽丽"],"note":"05:00 到金地来陪同张泓钰"},{"role":"金地来花炮手（4颗）","names":["郭云龙","彭伟阳","姜斌","王申龙"],"note":"07:30 到金地来；上车放 4 颗，婚车走后接上两位化妆师速回家"},{"role":"新郎家花炮手（16支）","names":["彭伟阳","姜斌","郭云龙","郭明金","姜秀合","王庆新","王来兴","吴进国"],"note":"07:40 左右到位，新娘下车放 16 支（酒店下车 8 支、入场 6 支）"}]},{"key":"hotel_service","title":"酒店迎宾、支桌、抄单与后勤","items":[{"role":"酒店门口迎宾","names":["王庆新","王来兴","马鹏飞","郭明金","姜秀合","彭伟阳","王长青"],"note":""},{"role":"屋内支桌（引导嘉宾入席）","names":["王庆兰","郭春华","王磊","姜斌"],"note":""},{"role":"礼台抄单","names":["王来兴","王庆兰","彭伟阳","郭明金","姜斌"],"note":""},{"role":"礼台收银","names":["齐大志","刘海英"],"note":""},{"role":"库房管理","names":["郭春兰"],"note":""},{"role":"接人送人待命","names":["郭明金","张志国","王来兴","王智","郭云龙"],"note":""}]},{"key":"banquet_toast","title":"新亲陪桌与两波满酒","items":[{"role":"新亲桌陪同用餐","names":["马玉凤","刘汉军"],"note":""},{"role":"第一波（新人满酒）","names":["李海明（引导）","张泓钰（配合）","胡志超（配合）"],"note":""},{"role":"第二波（父母满酒）","names":["王庆新（引导）","张志国（配合）","郭春华（配合）"],"note":""}]}],"events":[{"id":"fl_0102_01","time":"05:00","title":"伴娘伴郎接送、酒店早妆与王智领婚车队","location":"新郎家 · 金地来大酒店 · 四季晟景","steps":["郭春华送伴娘张泓钰 05:00 到金地来大酒店，并顺路从金地来把伴郎胡志超接回新郎家","郭丽丽 05:00 到金地来大酒店陪同伴娘张泓钰","去接人前，由郭云龙把提前备好的热早餐（包子、烧饼、豆浆）送到位","王智 05:00 去四季晟景接 6 辆婚车队，05:30 前必须带到新郎家门口布置婚车","主化妆师在酒店为新娘化早妆；副化妆师先画岳母，再随专车回新郎家先画新郎王紫旭、后画男方妈妈","伴郎胡志超带上互动红包随身保管"],"routeSummary":"","routeMapImg":"","routeMapCaption":""},{"id":"fl_0102_07","time":"06:00","title":"【铁定吉时】婚车准时从新郎家发车出发接亲","location":"新郎家（双井村） → 金地来大酒店","steps":["06:00 整从新郎家准时发车出发，走外环、兴盛南路、101 国道、新中街赴金地来大酒店（7.9 公里，编队约 20 至 25 分钟）","出发前清点：戒指盒、手捧花、暖宝宝、长羽绒服，伴郎带上互动红包","0号摄像车：王智领队","1号主婚车：王紫旭","2号婚车：胡志超","3号婚车：去程空车（留接嫂子、郭丽丽）","4号婚车：去程空车（留接两个孩子）","5号婚车：马玉凤、郭春燕","6号婚车：刘汉军、王申龙"],"routeSummary":"新郎家（双井村） → 外环/兴盛南路 → 101国道 → 新南路/新中街 → 金地来大酒店｜高德 7.9 公里 · 编队约 20 至 25 分钟","routeMapImg":"./assets/route-01-go.png","routeMapCaption":"去程接亲实景路线（红线：新郎家 → 外环/兴盛南路 → 101国道 → 金地来大酒店 · 7.9 公里）","routeMapAfterStepIndex":0},{"id":"fl_0102_08","time":"06:25","title":"抵金地来酒店吃早餐迎亲，07:30 花炮手到位","location":"金地来大酒店","steps":["早到酒店则在沙发享用提前备好的热早餐（包子、烧饼、豆浆）从容等候新娘完妆","新娘完妆后上楼堵门抢亲，伴郎发互动红包","找婚鞋，新郎替新娘穿鞋","新人互戴胸花，新郎给岳父、岳母佩戴胸花","向岳父、岳母敬茶并拍女方全家福（正式改口环节安排在典礼舞台上进行）","07:30 左右金地来花炮手（郭云龙、彭伟阳、姜斌、王申龙）到位准备","注：按女方习俗长辈不送亲，岳父、岳母与小姨不坐婚车去新郎家，留在酒店休整后自驾直赴四季晟景酒店"],"routeSummary":"","routeMapImg":"","routeMapCaption":""},{"id":"fl_0102_09","time":"07:58","title":"新娘下楼上车放 4 颗礼花，婚车发车出发回新郎家","location":"金地来大酒店 → 新郎家（双井村）","steps":["07:58 新郎接新娘下楼上车，金地来花炮手（郭云龙、彭伟阳、姜斌、王申龙）燃放 4 颗礼花弹","婚车队准时发车出发回新郎家；婚车走后，花炮车接上两位化妆师速回新郎家准备再放礼花","0号摄像车：王智","1号主婚车：王紫旭、叶彤","2号婚车：胡志超、张泓钰","3号婚车：嫂子、郭丽丽","4号婚车：两个孩子（夏明辉、月月）","5号婚车：马玉凤、郭春燕","6号婚车：刘汉军、王申龙"],"routeSummary":"金地来大酒店 → 绕长城环岛 → 果园西路（啤酒厂/老五中路口） → 101国道 → 新郎家｜高德 10.6 公里","routeMapImg":"./assets/route-02-back.png","routeMapCaption":"回程迎亲路线示意图（蓝线：金地来 → 长城环岛 → 城北啤酒厂/老五中 → 新郎家）","routeMapAfterStepIndex":1},{"id":"fl_0102_10","time":"08:08","title":"抵新郎家：放 16 支礼花、6 车开车门、挂门帘与祭拜长辈","location":"新郎家（密云双井村 · 停留休整至 09:38）","steps":["07:40 左右新郎家 8 位花炮手到位：彭伟阳、姜斌、郭云龙、郭明金、姜秀合、王庆新、王来兴、吴进国","新娘下车时同步燃放 16 支礼花弹与电子鞭炮","1号车开车门：郭春荣","2号车开车门：郭春兰","3号车开车门：王磊","4号车开车门：刘海英","5号车开车门：郭明金","6号车开车门：姜秀合","新人进门洗手仪式","伴郎胡志超在新郎家门口挂门帘","由男方爸爸、妈妈带新人进屋向爷爷奶奶相片与观音鞠三个躬（外人不参与）","新娘给男方爸爸、妈妈佩戴胸花，向男方父母敬茶并拍全家福（正式改口在典礼上进行）","喝热水暖身从容休整，准备出发赴酒店"],"routeSummary":"","routeMapImg":"","routeMapCaption":""},{"id":"fl_0102_11","time":"09:38","title":"从新郎家准时发车出发赴四季晟景，卡准 09:58 抵店","location":"新郎家（双井村） → 四季晟景密云店","steps":["09:38 从新郎家准时发车出发，经双井路、新南路、果园西路、西门外大街赴四季晟景密云店（3.1 公里，约 15 至 20 分钟）","同步通知酒店门口迎宾组就位；岳父、岳母与小姨从金地来酒店直接开车赴四季晟景汇合"],"routeSummary":"新郎家（双井村） → 双井路 → 新南路 → 果园西路 → 西门外大街 → 四季晟景密云店｜高德 3.1 公里 · 编队约 15 至 20 分钟","routeMapImg":"./assets/route-03-hotel.png","routeMapCaption":"赴典礼酒店实景路线（金线：新郎家 → 新南路/果园西路 → 四季晟景密云店 · 3.1 公里）","routeMapAfterStepIndex":0},{"id":"fl_0102_12","time":"09:58","title":"抵四季晟景丛林山也厅：放 8 支礼花、新娘换主纱与全员迎宾","location":"四季晟景婚礼艺术中心密云店 · 丛林山也厅（距典礼 60 分钟）","steps":["09:58 车队抵店，新娘下车时燃放 8 支礼花","新娘立刻进化妆间换主纱补妆（距 10:58 典礼刚好 60 分钟，抓紧节奏）","酒店门口迎宾（7人）：王庆新、王来兴、马鹏飞、郭明金、姜秀合、彭伟阳、王长青","屋内支桌（4人）：王庆兰、郭春华、王磊、姜斌（负责引导嘉宾入席）","礼台抄单（5人）：王来兴、王庆兰、彭伟阳、郭明金、姜斌","礼台收银（2人）：齐大志、刘海英","库房管理（1人）：郭春兰","把戒指盒交接给花童（何烁炜、王彧萱）家长保管","与司仪李超旭、主婚人王庆新、证婚人陈玉及上台讲话的岳父叶寿清最后核对流程","引女方亲友入座第一主桌，新亲桌由马玉凤、刘汉军陪同用餐（先上热茶温水，张泓钰在妈妈桌留座）"],"routeSummary":"","routeMapImg":"","routeMapCaption":""},{"id":"fl_0102_13","time":"10:58","title":"【铁定吉时】正式婚礼典礼开始（向舞台走放 6 支礼花）","location":"四季晟景丛林山也厅主舞台","steps":["10:58 准时开场，新人向舞台行进时燃放 6 支礼花","新人宣誓，花童（何烁炜、王彧萱）上台送戒指，交换戒指","主婚人王庆新致辞","证婚人陈玉致辞","岳父（叶寿清）代表女方父母上台讲话","感恩双方父母与正式改口环节（司仪现场引导完成）","手捧花定向送给郭丽丽","11:40 前圆满礼成，新人退场换敬酒服"],"routeSummary":"","routeMapImg":"","routeMapCaption":""},{"id":"fl_0102_14","time":"11:45","title":"第一波满酒：李海明引导，张泓钰、胡志超配合新人敬酒","location":"丛林山也厅 17 备 2 桌全场","steps":["首桌先敬女方所在第一主桌给足牌面","总经理李海明引导新人逐桌满酒，张泓钰、胡志超随行配合（新郎白酒抿口、新娘用桑葚汁微兑少许红酒）","敬完后新人回桌踏实吃两口并照应女方家人"],"routeSummary":"","routeMapImg":"","routeMapCaption":""},{"id":"fl_0102_15","time":"11:55","title":"第二波满酒：王庆新引导，张志国、郭春华配合父母紧跟敬酒","location":"丛林山也厅全场","steps":["第一波新人开始敬酒约 10 分钟后即紧跟着启动（不含总经理李海明）","由王庆新引导男方父母紧随其后逐桌答谢亲友","张志国、郭春华随行配合替父母满酒"],"routeSummary":"","routeMapImg":"","routeMapCaption":""},{"id":"fl_0102_16","time":"13:15","title":"礼毕送客、清点账本烟酒与专车送亲友回酒店（用不了 14:00 结束）","location":"四季晟景密云店 → 金地来大酒店","steps":["两波敬酒紧跟节奏加快，预计 13:15 至 13:30 左右即可圆满礼毕欢送来宾（用不了两点）","收银（齐大志、刘海英）与库房（郭春兰）当场清点收拢礼金账本、余烟余酒与礼服","接人送人待命组（郭明金、张志国、王来兴、王智、郭云龙）按需送女方亲友及长辈回酒店休息"],"routeSummary":"","routeMapImg":"","routeMapCaption":""},{"id":"fl_0102_17","time":"18:00","title":"男方家举办「谢支宴」，答谢全员执事与帮忙亲友","location":"新郎家 / 密云饭店（谢支宴）","steps":["正日当晚 18:00 举办「谢支宴」，郑重答谢总经理李海明及全体迎宾、支桌、抄单、收银、库房、花炮、车队与开车门亲友","新人与男方父母逐一敬茶致谢，核对礼账收尾与答谢收尾事宜"],"routeSummary":"","routeMapImg":"","routeMapCaption":""}]},
     query: '',
     theme: 'light',
     refreshing: false
@@ -2192,11 +2308,87 @@
     });
   }
 
+  var WEDDING_CEREMONY_MS = Date.parse('2027-01-02T10:58:00+08:00');
+  var WEDDING_DAY_START_MS = Date.parse('2027-01-02T06:00:00+08:00');
+  var countdownTimer = null;
+
+  function pad2(n) {
+    var v = Math.max(0, Math.floor(Number(n) || 0));
+    return v < 10 ? ('0' + v) : String(v);
+  }
+
+  function renderWeddingCountdown(overrideNowMs) {
+    var wrap = document.getElementById('weddingCountdown');
+    var txt = document.getElementById('weddingCountdownText');
+    if (!wrap || !txt) return false;
+    var nowMs = typeof overrideNowMs === 'number' && !isNaN(overrideNowMs) ? overrideNowMs : Date.now();
+    if (nowMs >= WEDDING_CEREMONY_MS) {
+      wrap.classList.add('is-wedding-day');
+      txt.innerHTML = '<span class="cover-cd-celebrate">今日礼成 · 百年好合</span>';
+      return true;
+    }
+    if (nowMs >= WEDDING_DAY_START_MS) {
+      wrap.classList.add('is-wedding-day');
+      var diffSecToday = Math.max(0, Math.floor((WEDDING_CEREMONY_MS - nowMs) / 1000));
+      var totalMin = Math.max(1, Math.ceil(diffSecToday / 60));
+      var hh = Math.floor(totalMin / 60);
+      var mm = totalMin % 60;
+      txt.innerHTML =
+        '<span class="cover-cd-celebrate">今日大喜</span>' +
+        '<span class="cover-cd-sep">·</span>' +
+        '<span class="cover-cd-lbl">距吉时典礼</span>' +
+        '<strong class="cover-cd-num">' + pad2(hh) + '</strong><span class="cover-cd-unit">时</span>' +
+        '<strong class="cover-cd-num">' + pad2(mm) + '</strong><span class="cover-cd-unit">分</span>';
+      return false;
+    }
+    wrap.classList.remove('is-wedding-day');
+    var diffSec = Math.max(0, Math.floor((WEDDING_CEREMONY_MS - nowMs) / 1000));
+    var days = Math.floor(diffSec / 86400);
+    var hrs = Math.floor((diffSec % 86400) / 3600);
+    var mins = Math.floor((diffSec % 3600) / 60);
+    var secs = diffSec % 60;
+    txt.innerHTML =
+      '<span class="cover-cd-lbl">距离婚礼还有</span>' +
+      '<strong class="cover-cd-num">' + days + '</strong><span class="cover-cd-unit">天</span>' +
+      '<strong class="cover-cd-num">' + pad2(hrs) + '</strong><span class="cover-cd-unit">时</span>' +
+      '<strong class="cover-cd-num">' + pad2(mins) + '</strong><span class="cover-cd-unit">分</span>' +
+      '<strong class="cover-cd-num">' + pad2(secs) + '</strong><span class="cover-cd-unit">秒</span>';
+    return false;
+  }
+
+  function startWeddingCountdown() {
+    if (countdownTimer) {
+      clearInterval(countdownTimer);
+      countdownTimer = null;
+    }
+    var finished = renderWeddingCountdown();
+    if (!finished) {
+      countdownTimer = setInterval(function () {
+        if (renderWeddingCountdown() && countdownTimer) {
+          clearInterval(countdownTimer);
+          countdownTimer = null;
+        }
+      }, 1000);
+    }
+  }
+
   window.__wbk = {
     toggleTheme: function () {
       state.theme = state.theme === 'dark' ? 'light' : 'dark';
       try { localStorage.setItem('wedding_booklet_theme', state.theme); } catch (e) {}
       applyTheme();
+    },
+    previewCountdownAt: function (isoStr) {
+      if (countdownTimer) {
+        clearInterval(countdownTimer);
+        countdownTimer = null;
+      }
+      if (!isoStr) {
+        startWeddingCountdown();
+        return;
+      }
+      var parsed = Date.parse(isoStr);
+      if (!isNaN(parsed)) renderWeddingCountdown(parsed);
     },
     openLightbox: function (src, cap) {
       var box = document.getElementById('lightbox');
@@ -2224,6 +2416,7 @@
   initTheme();
   renderAll();
   updateActiveNavTab();
+  startWeddingCountdown();
 })();
 </script>
 </body>
